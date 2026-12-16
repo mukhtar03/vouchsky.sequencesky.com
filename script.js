@@ -1,4 +1,4 @@
-/* 1. STUDIO IST CLOCK & ACTIVE NAV HIGHLIGHT */
+/* 1. STUDIO IST CLOCK */
 function updateStudioClock() {
   const el = document.getElementById('studioClock');
   if (!el || el.offsetParent === null) return;
@@ -16,19 +16,23 @@ setInterval(updateStudioClock, 1000);
 
 /* 2. DAY / NIGHT TOGGLE & MOBILE DRAWER */
 const themeToggle = document.getElementById('themeToggle');
-themeToggle.addEventListener('click', () => {
-  document.body.classList.toggle('day-mode');
-  themeToggle.textContent = document.body.classList.contains('day-mode') ? '☾' : '☀';
-  renderWidgetStudio(false);
-});
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('day-mode');
+    themeToggle.textContent = document.body.classList.contains('day-mode') ? '☾' : '☀';
+    renderWidgetStudio(false);
+  });
+}
 
 const menuToggle = document.getElementById('menuToggle');
 const mobileDrawer = document.getElementById('mobileDrawer');
-menuToggle.addEventListener('click', () => {
-  mobileDrawer.classList.toggle('open');
-});
+if (menuToggle && mobileDrawer) {
+  menuToggle.addEventListener('click', () => {
+    mobileDrawer.classList.toggle('open');
+  });
+}
 function closeMobileDrawer() {
-  mobileDrawer.classList.remove('open');
+  if (mobileDrawer) mobileDrawer.classList.remove('open');
 }
 
 /* 3. INTERACTIVE 3D TILT ON ALL .card-3d BOXES */
@@ -45,7 +49,7 @@ document.querySelectorAll('.card-3d').forEach((card) => {
   });
 });
 
-/* 4. HIGH-IMPACT 3D GALAXY-GRADE ORBITAL HELIX & STARFIELD (#webgl-stage) */
+/* 4. 3D ORBITAL HELIX & STARFIELD (#webgl-stage) */
 (function initOrbitalStage3D() {
   const canvas = document.getElementById('webgl-stage');
   if (!canvas) return;
@@ -110,7 +114,6 @@ document.querySelectorAll('.card-3d').forEach((card) => {
 
       ctx.clearRect(0, 0, w, h);
 
-      // Multi-stop Atmospheric Glow
       const grad = ctx.createRadialGradient(w * 0.5, h * 0.46, 8, w * 0.5, h * 0.46, scale * 1.7);
       grad.addColorStop(0, isDay ? 'rgba(255, 90, 31, 0.14)' : 'rgba(255, 90, 31, 0.18)');
       grad.addColorStop(0.55, isDay ? 'rgba(16, 185, 129, 0.07)' : 'rgba(16, 185, 129, 0.1)');
@@ -118,7 +121,6 @@ document.querySelectorAll('.card-3d').forEach((card) => {
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
-      // 3D Starfield Depth
       for (let i = 0; i < stars.length; i++) {
         const s = stars[i];
         const p = project(s.x, s.y, s.z, cosY * 0.4, sinY * 0.4, cosX * 0.4, sinX * 0.4, scale);
@@ -132,7 +134,6 @@ document.querySelectorAll('.card-3d').forEach((card) => {
         ctx.fill();
       }
 
-      // Orbital Ring 1 (Signal Orange)
       ctx.beginPath();
       for (let i = 0; i <= ringNodes; i++) {
         const a = angles[i % ringNodes];
@@ -144,7 +145,6 @@ document.querySelectorAll('.card-3d').forEach((card) => {
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      // Orbital Ring 2 (Verified Emerald Counter-Orbit)
       ctx.beginPath();
       for (let i = 0; i <= ringNodes; i++) {
         const a = angles[i % ringNodes];
@@ -163,13 +163,13 @@ document.querySelectorAll('.card-3d').forEach((card) => {
   animate();
 })();
 
-
-/* 5. ORBITAL RING 3D CAROUSEL (Desktop + Mobile Swipe) */
+/* 5. ORBITAL RING 3D CAROUSEL */
 (function initOrbitalRing() {
   const cards = Array.from(document.querySelectorAll('.ring-card'));
   const prevBtn = document.getElementById('ringPrev');
   const nextBtn = document.getElementById('ringNext');
   const indicator = document.getElementById('ringIndicator');
+  if (!cards.length || !prevBtn || !nextBtn) return;
   let current = 0;
 
   function updateRing() {
@@ -184,7 +184,9 @@ document.querySelectorAll('.card-3d').forEach((card) => {
       else if (idx === nextIdx) card.classList.add('next');
     });
 
-    indicator.textContent = `${String(current + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+    if (indicator) {
+      indicator.textContent = `${String(current + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+    }
   }
 
   prevBtn.addEventListener('click', () => {
@@ -199,23 +201,25 @@ document.querySelectorAll('.card-3d').forEach((card) => {
 
   let touchStartX = 0;
   const wrap = document.getElementById('ringWrap');
-  wrap.addEventListener('touchstart', (e) => {
-    touchStartX = e.changedTouches[0].screenX;
-  }, { passive: true });
-  wrap.addEventListener('touchend', (e) => {
-    const delta = e.changedTouches[0].screenX - touchStartX;
-    if (Math.abs(delta) > 40) {
-      current = delta < 0
-        ? (current + 1) % cards.length
-        : (current - 1 + cards.length) % cards.length;
-      updateRing();
-    }
-  }, { passive: true });
+  if (wrap) {
+    wrap.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    wrap.addEventListener('touchend', (e) => {
+      const delta = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(delta) > 40) {
+        current = delta < 0
+          ? (current + 1) % cards.length
+          : (current - 1 + cards.length) % cards.length;
+        updateRing();
+      }
+    }, { passive: true });
+  }
 
   updateRing();
 })();
 
-/* 6. LIVE WIDGET STUDIO WITH INSTANT VISUAL FEEDBACK */
+/* 6. LIVE WIDGET STUDIO & CUSTOMER LINK GENERATOR */
 let widgetConfig = {
   theme: 'obsidian',
   layout: 'grid',
@@ -250,7 +254,8 @@ function flashPreviewUpdate(msg) {
 function setStudioTheme(theme) {
   widgetConfig.theme = theme;
   ['obsidian', 'light', 'signal'].forEach(t => {
-    document.getElementById(`th-${t}`).classList.toggle('active', t === theme);
+    const el = document.getElementById(`th-${t}`);
+    if (el) el.classList.toggle('active', t === theme);
   });
   renderWidgetStudio(true);
 }
@@ -258,7 +263,8 @@ function setStudioTheme(theme) {
 function setStudioLayout(layout) {
   widgetConfig.layout = layout;
   ['grid', 'carousel', 'case'].forEach(l => {
-    document.getElementById(`ly-${l}`).classList.toggle('active', l === layout);
+    const el = document.getElementById(`ly-${l}`);
+    if (el) el.classList.toggle('active', l === layout);
   });
   renderWidgetStudio(true);
 }
@@ -286,16 +292,19 @@ function addLiveReview() {
 }
 
 function renderWidgetStudio(notify) {
-  const biz = document.getElementById('ctrlBusiness').value.trim() || 'Your Business';
+  const bizInput = document.getElementById('ctrlBusiness');
+  const biz = bizInput ? (bizInput.value.trim() || 'Your Business') : 'Your Business';
   const showVerified = document.getElementById('ctrlVerified').checked;
   const showBadge = document.getElementById('ctrlBadge').checked;
   const slug = biz.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'demo';
 
-  document.getElementById('previewDomain').textContent = `vouchsky.sequencesky.com/v/${slug}`;
+  const domainEl = document.getElementById('previewDomain');
+  if (domainEl) domainEl.textContent = `vouchsky.sequencesky.com/v/${slug}`;
 
   const canvas = document.getElementById('previewCanvas');
-  let bg = '#08090C', cardBg = '#11131A', border = 'rgba(255,255,255,0.1)', fg = '#F8FAFC', sub = '#94A3B8';
+  if (!canvas) return;
 
+  let bg = '#08090C', cardBg = '#11131A', border = 'rgba(255,255,255,0.1)', fg = '#F8FAFC', sub = '#94A3B8';
   if (widgetConfig.theme === 'light') {
     bg = '#F8FAFC'; cardBg = '#FFFFFF'; border = 'rgba(15,23,42,0.12)'; fg = '#0B0F19'; sub = '#475569';
   } else if (widgetConfig.theme === 'signal') {
@@ -382,22 +391,18 @@ function renderWidgetStudio(notify) {
     ${badgeHtml}
   `;
 
-  document.getElementById('embedSnippet').textContent =
-    `<script src="https://vouchsky.sequencesky.com/w/embed.js" data-slug="${slug}" data-theme="${widgetConfig.theme}" data-layout="${widgetConfig.layout}" async><\/script>`;
-
-  if (notify) flashPreviewUpdate('UPDATED ✓');
-}
-
-function copySnippet() {
-  /* PASTE THESE 5 LINES RIGHT BEFORE embedSnippet */
-  const collectUrl = `${window.location.origin}${window.location.pathname.replace(/index\.html$/, '')}collect.html?biz=${encodeURIComponent(biz)}`;
+  const baseDir = `${window.location.origin}${window.location.pathname.replace(/index\.html$/, '')}`;
+  const collectUrl = `${baseDir}collect.html?biz=${encodeURIComponent(biz)}`;
   const collectOut = document.getElementById('collectLinkOutput');
   const openBtn = document.getElementById('openCollectBtn');
   if (collectOut) collectOut.textContent = collectUrl;
   if (openBtn) openBtn.href = collectUrl;
 
-  document.getElementById('embedSnippet').textContent =
-    `<script src="https://vouchsky.sequencesky.com/w/embed.js" data-slug="${slug}" data-theme="${widgetConfig.theme}" data-layout="${widgetConfig.layout}" async><\/script>`;
+  const embedOut = document.getElementById('embedSnippet');
+  if (embedOut) {
+    embedOut.textContent =
+      `<script src="${baseDir}embed.js" data-slug="${slug}" data-theme="${widgetConfig.theme}" data-layout="${widgetConfig.layout}" async><\/script>`;
+  }
 
   if (notify) flashPreviewUpdate('UPDATED ✓');
 }
@@ -411,22 +416,12 @@ function copySnippet() {
   });
 }
 
-/* PASTE THIS FUNCTION RIGHT AFTER copySnippet() */
 function copyCollectLink() {
   const url = document.getElementById('collectLinkOutput').textContent;
   navigator.clipboard.writeText(url).then(() => {
     const btn = document.getElementById('copyCollectBtn');
     btn.textContent = 'Copied ✓';
     setTimeout(() => { btn.textContent = 'Copy Link'; }, 1800);
-  });
-}
-
-  
-  const code = document.getElementById('embedSnippet').textContent;
-  navigator.clipboard.writeText(code).then(() => {
-    const btn = document.getElementById('copyBtn');
-    btn.textContent = 'Copied ✓';
-    setTimeout(() => { btn.textContent = 'Copy Snippet'; }, 1800);
   });
 }
 
