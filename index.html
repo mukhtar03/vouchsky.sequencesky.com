@@ -27,6 +27,16 @@
         <a href="#studio">03 / Live Studio</a>
         <a href="#trust-engine">04 / Anti-Fake</a>
         <a href="#pricing">05 / Pricing</a>
+
+              <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#top" class="active">01 / Overview</a>
+        <a href="#orbital-proof">02 / Proof Ring</a>
+        <a href="#studio">03 / Live Studio</a>
+        <a href="#trust-engine">04 / Anti-Fake</a>
+        <a href="#pricing">05 / Pricing</a>
+        <a href="collect.html?biz=SequenceSky+Studio">06 / Review Form ↗</a>
+              </nav>
+        
       </nav>
 
       <div class="nav-actions">
@@ -44,6 +54,19 @@
     <a href="#studio" onclick="closeMobileDrawer()">03 / LIVE WIDGET STUDIO ↗</a>
     <a href="#trust-engine" onclick="closeMobileDrawer()">04 / ANTI-FAKE ENGINE ↗</a>
     <a href="#pricing" onclick="closeMobileDrawer()">05 / PRICING ↗</a>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="#top" class="active" onclick="closeMobileDrawer()">01 / OVERVIEW ↗</a>
+    <a href="#orbital-proof" onclick="closeMobileDrawer()">02 / ORBITAL PROOF RING ↗</a>
+    <a href="#studio" onclick="closeMobileDrawer()">03 / LIVE WIDGET STUDIO ↗</a>
+    <a href="#trust-engine" onclick="closeMobileDrawer()">04 / ANTI-FAKE ENGINE ↗</a>
+    <a href="#pricing" onclick="closeMobileDrawer()">05 / PRICING ↗</a>
+    <a href="collect.html?biz=SequenceSky+Studio" onclick="closeMobileDrawer()">06 / REVIEW FORM ↗</a>
+    <a href="https://sequencesky.com" target="_blank" rel="noopener">SEQUENCESKY® PARENT STUDIO ↗</a>
+    <button type="button" class="btn-3d" style="width:100%;margin-top:6px;" onclick="closeMobileDrawer(); openClaimModal('Starter Free ($0)')">Claim Your Free Link ↗</button>
+  </div>
+
+    
     <a href="https://sequencesky.com" target="_blank" rel="noopener">SEQUENCESKY® PARENT STUDIO ↗</a>
     <button type="button" class="btn-3d" style="width:100%;margin-top:6px;" onclick="closeMobileDrawer(); openClaimModal('Starter Free ($0)')">Claim Your Free Link ↗</button>
   </div>
@@ -231,6 +254,44 @@
             </div>
             <div class="preview-canvas" id="previewCanvas"></div>
           </div>
+
+                  <!-- Right Live Preview + Embed Code -->
+        <div class="studio-right">
+          <div class="card-3d preview-browser" id="previewBrowserCard">
+            <div class="browser-bar">
+              <div class="dots">
+                <span style="background:#EF4444;"></span>
+                <span style="background:#F59E0B;"></span>
+                <span style="background:#10B981;"></span>
+              </div>
+              <span class="browser-url" id="previewDomain">
+                vouchsky.sequencesky.com/v/apex-dental-skin-studio
+              </span>
+              <span class="live-pill" id="studioStatusBadge">LIVE</span>
+            </div>
+            <div class="preview-canvas" id="previewCanvas"></div>
+          </div>
+
+          <!-- PASTE THIS NEW BOX RIGHT HERE (BETWEEN preview-browser AND embed-box) -->
+          <div class="card-3d embed-box" style="margin-top:16px;">
+            <div class="embed-head">
+              <span class="mono-tag" style="margin:0;">1. YOUR CUSTOMER REVIEW LINK (SEND ON WHATSAPP)</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <a id="openCollectBtn" href="collect.html?biz=Apex+Dental+%26+Skin+Studio" target="_blank" class="btn-3d btn-ghost btn-sm">Open Form ↗</a>
+                <button type="button" class="btn-3d btn-sm" id="copyCollectBtn" onclick="copyCollectLink()">Copy Link</button>
+              </div>
+            </div>
+            <div class="embed-code" id="collectLinkOutput">https://mukhtar03.github.io/vouchsky/collect.html?biz=Apex+Dental+%26+Skin+Studio</div>
+          </div>
+
+          <div class="card-3d embed-box">
+            <div class="embed-head">
+              <span class="mono-tag" style="margin:0;">2. 1-LINE EMBED SNIPPET</span>
+              <button type="button" class="btn-3d btn-sm" id="copyBtn" onclick="copySnippet()">Copy Snippet</button>
+            </div>
+            <div class="embed-code" id="embedSnippet"></div>
+          </div>
+        </div>
 
           <div class="card-3d embed-box">
             <div class="embed-head">
