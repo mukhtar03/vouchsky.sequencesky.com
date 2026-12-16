@@ -8,12 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=4" />
 </head>
-<body data-scene="trust-helix">
+<body data-scene="orbital-prism">
   <canvas id="webgl-stage"></canvas>
 
-  <!-- Clean 3D Topbar (DEPTH pill removed, zero overlap) -->
+  <!-- 3D Glassmorphic Topbar (Zero Overlap, DEPTH Pill Removed) -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand-group">
@@ -59,19 +59,19 @@
         </p>
         <div class="hero-cta-wrap">
           <button type="button" class="btn-3d" onclick="openClaimModal('Starter Free ($0)')">Create Free Trust Link ↗</button>
-          <a href="#studio" class="btn-3d btn-ghost">Try Live 3D Studio</a>
+          <a href="#studio" class="btn-3d btn-ghost">Open 3D Widget Studio</a>
         </div>
         <span class="scroll-cue">↓ Scroll to Explore</span>
       </div>
     </section>
 
-    <!-- 00 / Mission Box (3D Interactive Card) -->
+    <!-- 00 / Mission Box (3D Extruded Card) -->
     <section class="section">
       <div class="card-3d mission-box">
         <span class="mono-tag">00 / VOUCHSKY® BY SEQUENCESKY® • TRUST INFRASTRUCTURE</span>
         <h2>Turn verified customer wins into an autonomous conversion engine.</h2>
         <p>
-          Static review screenshots look fake and expensive review suites lock basic features behind $59/month tiers. VouchSky® gives your business a single-use verified collection link, Google-indexed public trust profile, and sub-8KB 3D embed widgets that close buyers on sight.
+          Static review screenshots look fake and bloated review suites lock basic features behind $59/month tiers. VouchSky® gives your business a single-use verified collection link, Google-indexed public trust profile, and sub-8KB 3D embed widgets that close buyers on sight.
         </p>
         <div class="cta-row">
           <button type="button" class="btn-3d" onclick="openClaimModal('Starter Free ($0)')">Reserve Your Link ↗</button>
@@ -80,7 +80,7 @@
       </div>
     </section>
 
-    <!-- 01 / Orbital Ring 3D Carousel (Matches SequenceSky® Mobile & Web Ring) -->
+    <!-- 01 / Orbital Ring 3D Carousel (SequenceSky® Architecture on Mobile & Web) -->
     <section class="section" id="orbital-proof">
       <div class="section-head">
         <span class="mono-tag">01 / ORBITAL PROOF CAROUSEL — LIVE CLIENT STORIES</span>
@@ -170,7 +170,7 @@
       </div>
     </section>
 
-        <!-- 02 / Interactive Live Widget Studio (100% Mobile & Web Responsive) -->
+    <!-- 02 / Interactive Live Widget Studio (100% Fit on Mobile & Web) -->
     <section class="section" id="studio">
       <div class="section-head">
         <span class="mono-tag">02 / LIVE EMBED STUDIO — ZERO-CODE COMPILER</span>
@@ -181,32 +181,33 @@
         <!-- Left Controls Panel -->
         <div class="card-3d studio-panel">
           <label class="field-label" for="ctrlBusiness">Business / Clinic / Brand Name</label>
-          <input id="ctrlBusiness" class="studio-input" type="text" value="Apex Dental &amp; Skin Studio" oninput="renderWidgetStudio()" />
+          <input id="ctrlBusiness" class="studio-input" type="text" value="Apex Dental &amp; Skin Studio" oninput="renderWidgetStudio(false)" />
 
           <label class="field-label">Widget Surface Theme</label>
           <div class="pill-group">
-            <button type="button" class="opt-pill active" id="th-obsidian" onclick="setStudioTheme('obsidian', true)">Obsidian</button>
-            <button type="button" class="opt-pill" id="th-light" onclick="setStudioTheme('light', true)">Day Light</button>
-            <button type="button" class="opt-pill" id="th-emerald" onclick="setStudioTheme('emerald', true)">Emerald</button>
+            <button type="button" class="opt-pill active" id="th-obsidian" onclick="setStudioTheme('obsidian')">Obsidian</button>
+            <button type="button" class="opt-pill" id="th-light" onclick="setStudioTheme('light')">Day Light</button>
+            <button type="button" class="opt-pill" id="th-signal" onclick="setStudioTheme('signal')">Signal Pro</button>
           </div>
 
           <label class="field-label">Layout Architecture</label>
-          <div class="pill-group two-col">
-            <button type="button" class="opt-pill active" id="ly-grid" onclick="setStudioLayout('grid', true)">Wall Grid</button>
-            <button type="button" class="opt-pill" id="ly-case" onclick="setStudioLayout('case', true)">ROI Case Card</button>
+          <div class="pill-group">
+            <button type="button" class="opt-pill active" id="ly-grid" onclick="setStudioLayout('grid')">Wall Grid</button>
+            <button type="button" class="opt-pill" id="ly-carousel" onclick="setStudioLayout('carousel')">3D Slider</button>
+            <button type="button" class="opt-pill" id="ly-case" onclick="setStudioLayout('case')">ROI Card</button>
           </div>
 
           <div class="toggle-row">
-            <span>Show Emerald Verified Checkmarks</span>
+            <span>Emerald Verified Checkmarks</span>
             <input type="checkbox" id="ctrlVerified" checked onchange="renderWidgetStudio(true)" />
           </div>
           <div class="toggle-row">
-            <span>Free Badge (“Verified by VouchSky®”)</span>
+            <span>Badge (“Verified by VouchSky®”)</span>
             <input type="checkbox" id="ctrlBadge" checked onchange="renderWidgetStudio(true)" />
           </div>
 
           <div class="inject-box">
-            <span class="field-label" style="color:var(--emerald);">+ Inject Live Test Review</span>
+            <span class="field-label" style="color:var(--signal);">+ Inject Live Test Review</span>
             <input id="newAuthor" class="studio-input" type="text" placeholder="Client Name (e.g. Kabir S.)" />
             <input id="newMetric" class="studio-input" type="text" placeholder="ROI Metric (e.g. +3.5x Leads)" />
             <textarea id="newQuote" class="studio-textarea" rows="2" placeholder="Write a short client review..."></textarea>
@@ -292,7 +293,7 @@
             <ul class="check-list">
               <li>Up to 10 verified client reviews</li>
               <li>1-tap WhatsApp &amp; QR collection link</li>
-              <li>Wall of Love &amp; Carousel embed widget</li>
+              <li>Wall of Love &amp; 3D Carousel embed widget</li>
               <li>Public Google-indexed trust profile</li>
               <li>Includes “Verified by VouchSky®” badge</li>
             </ul>
@@ -382,6 +383,8 @@
     </div>
   </div>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
+
+    
