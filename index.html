@@ -8,12 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body data-scene="orbital-prism">
   <canvas id="webgl-stage"></canvas>
 
-  <!-- 3D Glassmorphic Topbar (Zero Overlap, DEPTH Pill Removed) -->
+  <!-- Clean Single Topbar -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand-group">
@@ -27,16 +27,7 @@
         <a href="#studio">03 / Live Studio</a>
         <a href="#trust-engine">04 / Anti-Fake</a>
         <a href="#pricing">05 / Pricing</a>
-
-              <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#top" class="active">01 / Overview</a>
-        <a href="#orbital-proof">02 / Proof Ring</a>
-        <a href="#studio">03 / Live Studio</a>
-        <a href="#trust-engine">04 / Anti-Fake</a>
-        <a href="#pricing">05 / Pricing</a>
         <a href="collect.html?biz=SequenceSky+Studio">06 / Review Form ↗</a>
-              </nav>
-        
       </nav>
 
       <div class="nav-actions">
@@ -54,19 +45,7 @@
     <a href="#studio" onclick="closeMobileDrawer()">03 / LIVE WIDGET STUDIO ↗</a>
     <a href="#trust-engine" onclick="closeMobileDrawer()">04 / ANTI-FAKE ENGINE ↗</a>
     <a href="#pricing" onclick="closeMobileDrawer()">05 / PRICING ↗</a>
-
-  <div class="mobile-drawer" id="mobileDrawer">
-    <a href="#top" class="active" onclick="closeMobileDrawer()">01 / OVERVIEW ↗</a>
-    <a href="#orbital-proof" onclick="closeMobileDrawer()">02 / ORBITAL PROOF RING ↗</a>
-    <a href="#studio" onclick="closeMobileDrawer()">03 / LIVE WIDGET STUDIO ↗</a>
-    <a href="#trust-engine" onclick="closeMobileDrawer()">04 / ANTI-FAKE ENGINE ↗</a>
-    <a href="#pricing" onclick="closeMobileDrawer()">05 / PRICING ↗</a>
     <a href="collect.html?biz=SequenceSky+Studio" onclick="closeMobileDrawer()">06 / REVIEW FORM ↗</a>
-    <a href="https://sequencesky.com" target="_blank" rel="noopener">SEQUENCESKY® PARENT STUDIO ↗</a>
-    <button type="button" class="btn-3d" style="width:100%;margin-top:6px;" onclick="closeMobileDrawer(); openClaimModal('Starter Free ($0)')">Claim Your Free Link ↗</button>
-  </div>
-
-    
     <a href="https://sequencesky.com" target="_blank" rel="noopener">SEQUENCESKY® PARENT STUDIO ↗</a>
     <button type="button" class="btn-3d" style="width:100%;margin-top:6px;" onclick="closeMobileDrawer(); openClaimModal('Starter Free ($0)')">Claim Your Free Link ↗</button>
   </div>
@@ -88,7 +67,7 @@
       </div>
     </section>
 
-    <!-- 00 / Mission Box (3D Extruded Card) -->
+    <!-- 00 / Mission Box -->
     <section class="section">
       <div class="card-3d mission-box">
         <span class="mono-tag">00 / VOUCHSKY® BY SEQUENCESKY® • TRUST INFRASTRUCTURE</span>
@@ -98,12 +77,12 @@
         </p>
         <div class="cta-row">
           <button type="button" class="btn-3d" onclick="openClaimModal('Starter Free ($0)')">Reserve Your Link ↗</button>
-          <a href="#orbital-proof" class="btn-3d btn-ghost">Inspect Live Proof Ring</a>
+          <a href="collect.html?biz=SequenceSky+Studio" class="btn-3d btn-ghost">Test 20-Sec Review Form ↗</a>
         </div>
       </div>
     </section>
 
-    <!-- 01 / Orbital Ring 3D Carousel (SequenceSky® Architecture on Mobile & Web) -->
+    <!-- 01 / Orbital Ring 3D Carousel -->
     <section class="section" id="orbital-proof">
       <div class="section-head">
         <span class="mono-tag">01 / ORBITAL PROOF CAROUSEL — LIVE CLIENT STORIES</span>
@@ -193,11 +172,11 @@
       </div>
     </section>
 
-    <!-- 02 / Interactive Live Widget Studio (100% Fit on Mobile & Web) -->
+        <!-- 02 / Interactive Live Widget Studio -->
     <section class="section" id="studio">
       <div class="section-head">
         <span class="mono-tag">02 / LIVE EMBED STUDIO — ZERO-CODE COMPILER</span>
-        <h2 class="silver-text">Build Your Widget &amp; Copy the 1-Line Script</h2>
+        <h2 class="silver-text">Build Your Widget &amp; Copy Your Links</h2>
       </div>
 
       <div class="studio-grid">
@@ -238,7 +217,7 @@
           </div>
         </div>
 
-        <!-- Right Live Preview + Embed Code -->
+        <!-- Right Live Preview + Customer Link + Embed Code (Single Clean Set) -->
         <div class="studio-right">
           <div class="card-3d preview-browser" id="previewBrowserCard">
             <div class="browser-bar">
@@ -255,24 +234,6 @@
             <div class="preview-canvas" id="previewCanvas"></div>
           </div>
 
-                  <!-- Right Live Preview + Embed Code -->
-        <div class="studio-right">
-          <div class="card-3d preview-browser" id="previewBrowserCard">
-            <div class="browser-bar">
-              <div class="dots">
-                <span style="background:#EF4444;"></span>
-                <span style="background:#F59E0B;"></span>
-                <span style="background:#10B981;"></span>
-              </div>
-              <span class="browser-url" id="previewDomain">
-                vouchsky.sequencesky.com/v/apex-dental-skin-studio
-              </span>
-              <span class="live-pill" id="studioStatusBadge">LIVE</span>
-            </div>
-            <div class="preview-canvas" id="previewCanvas"></div>
-          </div>
-
-          <!-- PASTE THIS NEW BOX RIGHT HERE (BETWEEN preview-browser AND embed-box) -->
           <div class="card-3d embed-box" style="margin-top:16px;">
             <div class="embed-head">
               <span class="mono-tag" style="margin:0;">1. YOUR CUSTOMER REVIEW LINK (SEND ON WHATSAPP)</span>
@@ -284,18 +245,9 @@
             <div class="embed-code" id="collectLinkOutput">https://mukhtar03.github.io/vouchsky/collect.html?biz=Apex+Dental+%26+Skin+Studio</div>
           </div>
 
-          <div class="card-3d embed-box">
+          <div class="card-3d embed-box" style="margin-top:16px;">
             <div class="embed-head">
-              <span class="mono-tag" style="margin:0;">2. 1-LINE EMBED SNIPPET</span>
-              <button type="button" class="btn-3d btn-sm" id="copyBtn" onclick="copySnippet()">Copy Snippet</button>
-            </div>
-            <div class="embed-code" id="embedSnippet"></div>
-          </div>
-        </div>
-
-          <div class="card-3d embed-box">
-            <div class="embed-head">
-              <span class="mono-tag" style="margin:0;">1-LINE EMBED SNIPPET</span>
+              <span class="mono-tag" style="margin:0;">2. 1-LINE WEBSITE EMBED SNIPPET</span>
               <button type="button" class="btn-3d btn-sm" id="copyBtn" onclick="copySnippet()">Copy Snippet</button>
             </div>
             <div class="embed-code" id="embedSnippet"></div>
@@ -437,15 +389,13 @@
         <span class="mono-tag">✓ LINK RESERVED</span>
         <h3 style="font-size:1.35rem;margin-bottom:10px;">Welcome to VouchSky®</h3>
         <p style="font-size:0.86rem;color:var(--muted);margin-bottom:20px;">
-          Your profile request is confirmed. Copy your embed snippet in the Live Studio to test it immediately.
+          Your profile request is confirmed. Copy your customer link and embed snippet in the Live Studio right now.
         </p>
         <button type="button" class="btn-3d" onclick="closeClaimModal()">Back to Studio</button>
       </div>
     </div>
   </div>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
-
-    
