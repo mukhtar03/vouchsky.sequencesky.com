@@ -1,1 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Google Review Link &amp; QR Code Generator — VouchSky® by SequenceSky®</title>
+  <meta name="description" content="Generate a direct 1-tap Google Review link, printable reception QR code, and WhatsApp invite message in 10 seconds—100% free by VouchSky®." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=5" />
+  <style>
+    .tool-wrap {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 96px 18px 56px;
+      position: relative;
+      z-index: 2;
+    }
+    .tool-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 22px;
+      align-items: start;
+      margin-top: 28px;
+    }
+    .tool-panel {
+      padding: clamp(22px, 4vw, 32px);
+      width: 100%;
+      min-width: 0;
+    }
+    .qr-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 20px;
+      margin: 14px auto;
+      width: fit-content;
+      box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.6);
+    }
+    .qr-box img {
+      width: 180px;
+      height: 180px;
+      display: block;
+    }
+    .qr-caption {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: #0B0F19;
+      margin-top: 8px;
+      letter-spacing: 0.06em;
+    }
+    .bridge-card {
+      margin-top: 26px;
+      padding: 22px;
+      border-radius: 20px;
+      background: rgba(255, 90, 31, 0.08);
+      border: 1px solid rgba(255, 90, 31, 0.3);
+    }
+    @media (max-width: 880px) {
+      .tool-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="webgl-stage"></canvas>
 
+  <!-- Aligned Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand"><span class="brand-dot"></span>VouchSky®</a>
+        <span class="parent-tag">Free SEO Tool</span>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="btn-icon-3d" id="qrThemeToggle" aria-label="Toggle Theme">☀</button>
+        <a href="index.html" class="btn-3d btn-sm">Embed Reviews Free ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="tool-wrap">
+    <div style="text-align:center;max-width:720px;margin:0 auto;">
+      <span class="hero-eyebrow" style="display:inline-block;">100% FREE TOOL • NO LOGIN REQUIRED</span>
+      <h1 class="silver-text" style="font-size:clamp(1.85rem,4.4vw,3.1rem);font-weight:800;line-height:1.1;">
+        Google Review Link &amp; QR Code Generator
+      </h1>
+      <p style="margin-top:12px;font-size:0.96rem;color:var(--muted);line-height:1.6;">
+        Create a direct 1-tap Google review link, printable desk QR code, and ready-to-send WhatsApp message for your clinic, shop, or agency in 10 seconds.
+      </p>
+    </div>
+
+    <div class="tool-grid">
+      <!-- Left Input Form -->
+      <div class="card-3d tool-panel">
+        <span class="mono-tag">STEP 1 • ENTER BUSINESS DETAILS</span>
+
+        <label class="field-label" for="gBizName">Business / Clinic / Brand Name *</label>
+        <input id="gBizName" class="studio-input" type="text" value="SequenceSky Digital Studio" oninput="generateGoogleKit()" />
+
+        <label class="field-label" for="gCity">City or Area (Helps Google Match Instantly)</label>
+        <input id="gCity" class="studio-input" type="text" value="Chhatrapati Sambhajinagar" oninput="generateGoogleKit()" />
+
+        <label class="field-label" for="gPlaceId">Google Place ID (Optional — Opens Direct 5-Star Popup)</label>
+        <input id="gPlaceId" class="studio-input" type="text" placeholder="e.g. ChIJN1t_tDeuEmsRUsoyG83frY4" oninput="generateGoogleKit()" />
+
+        <p style="font-size:0.78rem;color:var(--muted);line-height:1.55;margin-bottom:16px;">
+          Don't have your Place ID handy? Leave it blank—we automatically generate a direct Google Search Review link using your Business Name + City.
+        </p>
+
+        <button type="button" class="btn-3d" style="width:100%;" onclick="generateGoogleKit(true)">
+          Refresh Review Link &amp; QR Code ↻
+        </button>
+
+        <div class="bridge-card">
+          <span class="mono-tag" style="margin-bottom:6px;">WANT TO DISPLAY REVIEWS ON YOUR WEBSITE?</span>
+          <p style="font-size:0.83rem;color:var(--text);line-height:1.55;margin-bottom:12px;">
+            Turn your happy clients into a 3D Wall of Love and verified ROI cards on your homepage in 60 seconds with VouchSky®.
+          </p>
+          <a href="index.html#studio" class="btn-3d btn-ghost btn-sm" style="width:100%;">
+            Build Free Website Widget ↗
+          </a>
+        </div>
+      </div>
+
+            <!-- Right Generated Link + Printable QR + WhatsApp Script -->
+      <div class="card-3d tool-panel">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+          <span class="mono-tag" style="margin:0;">STEP 2 • YOUR READY-TO-SHARE KIT</span>
+          <span class="live-pill" id="kitBadge">READY</span>
+        </div>
+
+        <!-- Printable QR Code -->
+        <div class="qr-box">
+          <img id="qrImage" src="" alt="Google Review QR Code" />
+          <span class="qr-caption">SCAN TO REVIEW US ON GOOGLE</span>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-bottom:18px;">
+          <a id="downloadQrBtn" href="#" download="google-review-qr.png" target="_blank" class="btn-3d btn-ghost btn-sm" style="flex:1;">
+            Open / Save QR Image ↗
+          </a>
+          <a id="testGoogleLinkBtn" href="#" target="_blank" rel="noopener" class="btn-3d btn-sm" style="flex:1;">
+            Test Link Live ↗
+          </a>
+        </div>
+
+        <!-- Direct Google Review URL -->
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <span class="field-label" style="margin:0;">Direct Google Review URL</span>
+          <button type="button" class="opt-pill active" id="copyUrlBtn" onclick="copyField('gReviewUrl', 'copyUrlBtn')">Copy URL</button>
+        </div>
+        <div class="embed-code" id="gReviewUrl" style="margin-bottom:16px;"></div>
+
+        <!-- Pre-written WhatsApp Message -->
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+          <span class="field-label" style="margin:0;">1-Tap WhatsApp Request Message</span>
+          <button type="button" class="opt-pill active" id="copyWaBtn" onclick="copyField('gWaText', 'copyWaBtn')">Copy Message</button>
+        </div>
+        <textarea id="gWaText" class="studio-textarea" rows="3" readonly style="margin-bottom:0;"></textarea>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-row">
+      <div>
+        <a href="index.html" class="brand"><span class="brand-dot"></span>VouchSky®</a>
+        <p class="footer-sub">
+          Free Google Review Link &amp; QR Generator • A <a href="https://sequencesky.com" target="_blank" rel="noopener">SequenceSky®</a> Product
+        </p>
+      </div>
+      <span class="footer-copy">© 2026 VouchSky® • SequenceSky®</span>
+    </div>
+  </footer>
+
+  <script>
+    const qThemeBtn = document.getElementById('qrThemeToggle');
+    qThemeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('day-mode');
+      qThemeBtn.textContent = document.body.classList.contains('day-mode') ? '☾' : '☀';
+    });
+
+    function generateGoogleKit(flash) {
+      const biz = document.getElementById('gBizName').value.trim() || 'Your Business';
+      const city = document.getElementById('gCity').value.trim();
+      const placeId = document.getElementById('gPlaceId').value.trim();
+
+      const reviewUrl = placeId
+        ? `https://search.google.com/local/writereview?placeid=${encodeURIComponent(placeId)}`
+        : `https://www.google.com/search?q=${encodeURIComponent((biz + ' ' + city + ' reviews').trim())}`;
+
+      const qrApi = `https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=10&data=${encodeURIComponent(reviewUrl)}`;
+
+      document.getElementById('gReviewUrl').textContent = reviewUrl;
+      document.getElementById('qrImage').src = qrApi;
+      document.getElementById('downloadQrBtn').href = qrApi;
+      document.getElementById('testGoogleLinkBtn').href = reviewUrl;
+
+      document.getElementById('gWaText').value =
+        `Hi! Thank you for choosing ${biz}. Could you spare 15 seconds to leave us a quick rating on Google? Here is our direct link: ${reviewUrl}`;
+
+      if (flash) {
+        const badge = document.getElementById('kitBadge');
+        badge.textContent = 'UPDATED ✓';
+        setTimeout(() => { badge.textContent = 'READY'; }, 1400);
+      }
+    }
+
+    function copyField(elementId, btnId) {
+      const el = document.getElementById(elementId);
+      const val = el.value !== undefined ? el.value : el.textContent;
+      navigator.clipboard.writeText(val).then(() => {
+        const btn = document.getElementById(btnId);
+        const orig = btn.textContent;
+        btn.textContent = 'Copied ✓';
+        setTimeout(() => { btn.textContent = orig; }, 1800);
+      });
+    }
+
+    /* Subtle Ambient Particle Stage */
+    (function initQrBg() {
+      const canvas = document.getElementById('webgl-stage');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0;
+      const pts = Array.from({ length: 44 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: Math.random() * 1.6 + 0.6,
+        vx: (Math.random() - 0.5) * 0.0004,
+        vy: (Math.random() - 0.5) * 0.0004,
+        orange: Math.random() > 0.5
+      }));
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize, { passive: true });
+      resize();
+      function loop() {
+        if (!document.hidden) {
+          ctx.clearRect(0, 0, w, h);
+          pts.forEach(p => {
+            p.x = (p.x + p.vx + 1) % 1;
+            p.y = (p.y + p.vy + 1) % 1;
+            ctx.beginPath();
+            ctx.arc(p.x * w, p.y * h, p.r, 0, 6.283);
+            ctx.fillStyle = p.orange ? 'rgba(255, 90, 31, 0.35)' : 'rgba(16, 185, 129, 0.35)';
+            ctx.fill();
+          });
+        }
+        requestAnimationFrame(loop);
+      }
+      loop();
+    })();
+
+    generateGoogleKit(false);
+  </script>
+</body>
+</html>
