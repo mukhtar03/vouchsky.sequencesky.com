@@ -1,9 +1,8 @@
-/* 1. STUDIO IST CLOCK & SCROLL DEPTH HUD */
+/* 1. IST CLOCK & THROTTLED SCROLL HUD */
 function updateStudioClock() {
   const el = document.getElementById('studioClock');
-  if (!el) return;
-  const now = new Date();
-  const istTime = now.toLocaleTimeString('en-GB', {
+  if (!el || el.offsetParent === null) return;
+  const istTime = new Date().toLocaleTimeString('en-GB', {
     timeZone: 'Asia/Kolkata',
     hour12: false,
     hour: '2-digit',
@@ -15,22 +14,27 @@ function updateStudioClock() {
 updateStudioClock();
 setInterval(updateStudioClock, 1000);
 
-function updateScrollHud() {
+let scrollTicking = false;
+function handleScrollUpdate() {
   const hud = document.getElementById('scrollHud');
   const wordmark = document.getElementById('heroWordmark');
   const docHeight = document.documentElement.scrollHeight - window.innerHeight;
   const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((window.scrollY / docHeight) * 100))) : 0;
   if (hud) hud.textContent = `DEPTH ${String(pct).padStart(3, '0')}%`;
   if (wordmark && window.scrollY < window.innerHeight) {
-    const shift = window.scrollY * 0.22;
-    const scale = Math.max(0.88, 1 - window.scrollY * 0.00025);
-    wordmark.style.transform = `translate3d(0, ${shift}px, 0) scale(${scale})`;
+    wordmark.style.transform = `translate3d(0, ${window.scrollY * 0.16}px, 0)`;
   }
+  scrollTicking = false;
 }
-window.addEventListener('scroll', updateScrollHud, { passive: true });
-updateScrollHud();
+window.addEventListener('scroll', () => {
+  if (!scrollTicking) {
+    requestAnimationFrame(handleScrollUpdate);
+    scrollTicking = true;
+  }
+}, { passive: true });
+handleScrollUpdate();
 
-/* 2. DAY / NIGHT THEME TOGGLE & MOBILE DRAWER */
+/* 2. DAY / NIGHT TOGGLE & MOBILE DRAWER */
 const themeToggle = document.getElementById('themeToggle');
 themeToggle.addEventListener('click', () => {
   document.body.classList.toggle('day-mode');
@@ -47,23 +51,18 @@ function closeMobileDrawer() {
   mobileDrawer.classList.remove('open');
 }
 
-/* 3. 3D TRUST PRISM & VERIFICATION LATTICE CANVAS */
+/* 3. OPTIMIZED 60FPS 3D TRUST PRISM (DPR=1 ON MOBILE FOR ZERO LAG) */
 (function initTrustPrism3D() {
   const canvas = document.getElementById('webgl-stage');
   if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const ctx = canvas.getContext('2d', { alpha: true });
+  let w = 0, h = 0, dpr = 1;
   let pointer = { x: 0, y: 0, tx: 0, ty: 0 };
 
   const vertices = [
-    [0, -1.65, 0],
-    [1.25, 0, 1.25],
-    [1.25, 0, -1.25],
-    [-1.25, 0, -1.25],
-    [-1.25, 0, 1.25],
-    [0, 1.65, 0],
-    [0, -0.75, 0],
-    [0, 0.75, 0]
+    [0, -1.65, 0], [1.25, 0, 1.25], [1.25, 0, -1.25],
+    [-1.25, 0, -1.25], [-1.25, 0, 1.25], [0, 1.65, 0],
+    [0, -0.75, 0], [0, 0.75, 0]
   ];
 
   const edges = [
@@ -74,17 +73,19 @@ function closeMobileDrawer() {
     [7, 1], [7, 2], [7, 3], [7, 4]
   ];
 
-  const satellites = Array.from({ length: 28 }, (_, i) => ({
-    angle: (i / 28) * Math.PI * 2,
-    radius: 1.9 + (i % 4) * 0.42,
-    yOffset: ((i % 5) - 2) * 0.38,
-    speed: 0.003 + (i % 3) * 0.0015,
+  const satCount = window.innerWidth < 768 ? 14 : 24;
+  const satellites = Array.from({ length: satCount }, (_, i) => ({
+    angle: (i / satCount) * Math.PI * 2,
+    radius: 1.85 + (i % 3) * 0.45,
+    yOffset: ((i % 5) - 2) * 0.35,
+    speed: 0.004 + (i % 3) * 0.0015,
     isEmerald: i % 3 !== 0
   }));
 
   function resize() {
     w = window.innerWidth;
     h = window.innerHeight;
+    dpr = w < 768 ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
     canvas.width = w * dpr;
     canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -92,20 +93,16 @@ function closeMobileDrawer() {
 
   window.addEventListener('resize', resize, { passive: true });
   window.addEventListener('mousemove', (e) => {
-    pointer.tx = (e.clientX / w - 0.5) * 0.9;
-    pointer.ty = (e.clientY / h - 0.5) * 0.9;
+    pointer.tx = (e.clientX / w - 0.5) * 0.7;
+    pointer.ty = (e.clientY / h - 0.5) * 0.7;
   }, { passive: true });
 
-  function project([x, y, z], rotY, rotX, scale) {
-    const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+  function project([x, y, z], cosY, sinY, cosX, sinX, scale) {
     const x1 = x * cosY - z * sinY;
     const z1 = z * cosY + x * sinY;
-    const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
     const y2 = y * cosX - z1 * sinX;
     const z2 = z1 * cosX + y * sinX;
-
-    const fov = 5.2;
-    const depth = fov / (fov + z2 + 2.4);
+    const depth = 5.2 / (7.6 + z2);
     return {
       px: w * 0.5 + x1 * scale * depth,
       py: h * 0.46 + y2 * scale * depth,
@@ -115,56 +112,59 @@ function closeMobileDrawer() {
 
   let t = 0;
   function animate() {
-    t += 0.006;
-    pointer.x += (pointer.tx - pointer.x) * 0.05;
-    pointer.y += (pointer.ty - pointer.y) * 0.05;
+    if (!document.hidden) {
+      t += 0.007;
+      pointer.x += (pointer.tx - pointer.x) * 0.06;
+      pointer.y += (pointer.ty - pointer.y) * 0.06;
 
-    const scrollFactor = Math.min(1, window.scrollY / (window.innerHeight * 1.4));
-    const rotY = t + pointer.x + scrollFactor * 2.1;
-    const rotX = 0.28 + pointer.y + scrollFactor * 0.55;
-    const baseScale = Math.min(w, h) * (w < 640 ? 0.34 : 0.28);
-    const alphaFade = Math.max(0.18, 1 - scrollFactor * 0.65);
+      const scrollFactor = Math.min(1, window.scrollY / (h * 1.4));
+      const rotY = t + pointer.x + scrollFactor * 1.8;
+      const rotX = 0.28 + pointer.y + scrollFactor * 0.45;
+      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+      const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+      const baseScale = Math.min(w, h) * (w < 640 ? 0.34 : 0.27);
+      const alphaFade = Math.max(0.16, 1 - scrollFactor * 0.65);
 
-    ctx.clearRect(0, 0, w, h);
+      ctx.clearRect(0, 0, w, h);
 
-    const isDay = document.body.classList.contains('day-mode');
-    const primaryStroke = isDay ? `rgba(5, 150, 105, ${0.26 * alphaFade})` : `rgba(16, 185, 129, ${0.34 * alphaFade})`;
-    const secondaryStroke = isDay ? `rgba(37, 99, 235, ${0.16 * alphaFade})` : `rgba(59, 130, 246, ${0.22 * alphaFade})`;
+      const isDay = document.body.classList.contains('day-mode');
+      ctx.strokeStyle = isDay
+        ? `rgba(5, 150, 105, ${0.26 * alphaFade})`
+        : `rgba(16, 185, 129, ${0.34 * alphaFade})`;
+      ctx.lineWidth = 1.15;
 
-    const projected = vertices.map(v => project(v, rotY, rotX, baseScale));
+      const projected = vertices.map(v => project(v, cosY, sinY, cosX, sinX, baseScale));
 
-    edges.forEach(([a, b], idx) => {
-      const pA = projected[a];
-      const pB = projected[b];
       ctx.beginPath();
-      ctx.moveTo(pA.px, pA.py);
-      ctx.lineTo(pB.px, pB.py);
-      ctx.strokeStyle = idx < 12 ? primaryStroke : secondaryStroke;
-      ctx.lineWidth = idx < 12 ? 1.25 : 0.85;
+      for (let i = 0; i < edges.length; i++) {
+        const pA = projected[edges[i][0]];
+        const pB = projected[edges[i][1]];
+        ctx.moveTo(pA.px, pA.py);
+        ctx.lineTo(pB.px, pB.py);
+      }
       ctx.stroke();
-    });
 
-    projected.forEach((p, idx) => {
-      ctx.beginPath();
-      ctx.arc(p.px, p.py, idx === 0 || idx === 5 ? 3.5 : 2.4, 0, Math.PI * 2);
-      ctx.fillStyle = isDay ? `rgba(5, 150, 105, ${0.65 * alphaFade})` : `rgba(52, 211, 153, ${0.8 * alphaFade})`;
-      ctx.fill();
-    });
+      ctx.fillStyle = isDay
+        ? `rgba(5, 150, 105, ${0.65 * alphaFade})`
+        : `rgba(52, 211, 153, ${0.8 * alphaFade})`;
+      for (let i = 0; i < projected.length; i++) {
+        ctx.beginPath();
+        ctx.arc(projected[i].px, projected[i].py, 2.4, 0, 6.283);
+        ctx.fill();
+      }
 
-    satellites.forEach((s) => {
-      s.angle += s.speed;
-      const sx = Math.cos(s.angle) * s.radius;
-      const sz = Math.sin(s.angle) * s.radius;
-      const sp = project([sx, s.yOffset, sz], rotY * 0.7, rotX, baseScale);
-
-      ctx.beginPath();
-      ctx.arc(sp.px, sp.py, 1.5 + sp.depth * 1.4, 0, Math.PI * 2);
-      ctx.fillStyle = s.isEmerald
-        ? `rgba(16, 185, 129, ${0.5 * sp.depth * alphaFade})`
-        : `rgba(245, 158, 11, ${0.45 * sp.depth * alphaFade})`;
-      ctx.fill();
-    });
-
+      for (let i = 0; i < satellites.length; i++) {
+        const s = satellites[i];
+        s.angle += s.speed;
+        const sp = project([Math.cos(s.angle) * s.radius, s.yOffset, Math.sin(s.angle) * s.radius], cosY, sinY, cosX, sinX, baseScale);
+        ctx.beginPath();
+        ctx.arc(sp.px, sp.py, 1.5 + sp.depth * 1.2, 0, 6.283);
+        ctx.fillStyle = s.isEmerald
+          ? `rgba(16, 185, 129, ${0.5 * sp.depth * alphaFade})`
+          : `rgba(245, 158, 11, ${0.45 * sp.depth * alphaFade})`;
+        ctx.fill();
+      }
+    }
     requestAnimationFrame(animate);
   }
 
@@ -302,33 +302,33 @@ function renderWidgetStudio() {
   if (widgetConfig.layout === 'case') {
     const top = widgetConfig.reviews[0];
     cardsHtml = `
-      <div style="background:${cardBg};border:1px solid ${border};border-radius:16px;padding:22px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid ${border};">
+      <div style="background:${cardBg};border:1px solid ${border};border-radius:16px;padding:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid ${border};">
           <div>
             <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#10B981;">VERIFIED CASE STUDY</div>
             <div style="font-weight:700;font-size:16px;margin-top:2px;">${top.author}</div>
           </div>
-          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#10B981;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.35);padding:5px 10px;border-radius:8px;">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:#10B981;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.35);padding:5px 10px;border-radius:8px;">
             ${top.metric}
           </span>
         </div>
-        <p style="margin-top:14px;font-size:14px;line-height:1.6;">“${top.quote}”</p>
-        <div style="margin-top:14px;display:flex;justify-content:space-between;font-size:11px;color:${sub};">
+        <p style="margin-top:12px;font-size:14px;line-height:1.6;">“${top.quote}”</p>
+        <div style="margin-top:12px;display:flex;justify-content:space-between;font-size:11px;color:${sub};">
           <span style="color:#F59E0B;">★★★★★ 5.0</span>
           ${showVerified ? '<span style="color:#10B981;font-family:\'JetBrains Mono\',monospace;">✓ Token Verified</span>' : ''}
         </div>
       </div>
     `;
   } else {
-    cardsHtml = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;">` +
+    cardsHtml = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;">` +
       widgetConfig.reviews.slice(0, 4).map(r => `
-        <div style="background:${cardBg};border:1px solid ${border};border-radius:14px;padding:16px;">
+        <div style="background:${cardBg};border:1px solid ${border};border-radius:14px;padding:15px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
             <span style="color:#F59E0B;font-size:12px;">★★★★★</span>
             <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#10B981;background:rgba(16,185,129,0.12);padding:2px 7px;border-radius:6px;">${r.metric}</span>
           </div>
           <p style="font-size:12.5px;line-height:1.55;">“${r.quote}”</p>
-          <div style="margin-top:12px;padding-top:10px;border-top:1px solid ${border};">
+          <div style="margin-top:10px;padding-top:9px;border-top:1px solid ${border};">
             <div style="font-size:12px;font-weight:700;">
               ${r.author} ${showVerified ? '<span style="color:#10B981;">✓</span>' : ''}
             </div>
@@ -340,7 +340,7 @@ function renderWidgetStudio() {
   }
 
   const badgeHtml = showBadge
-    ? `<div style="margin-top:16px;text-align:center;">
+    ? `<div style="margin-top:14px;text-align:center;">
         <span style="display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:${sub};border:1px solid ${border};padding:4px 12px;border-radius:999px;">
           <span style="width:6px;height:6px;border-radius:50%;background:#10B981;"></span>
           Verified Proof by <strong style="color:${fg};">VouchSky®</strong>
@@ -349,7 +349,7 @@ function renderWidgetStudio() {
     : '';
 
   canvas.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
       <div>
         <div style="font-weight:800;font-size:15px;">${biz}</div>
         <div style="font-size:11.5px;color:${sub};">4.98 ★ Verified Client Score</div>
@@ -373,7 +373,7 @@ function copySnippet() {
   });
 }
 
-/* 6. CLAIM MODAL CONTROLS */
+/* 6. CLAIM MODAL & REAL WORKSPACE GENERATOR */
 function openClaimModal(plan) {
   document.getElementById('modalPlanTag').textContent = plan.toUpperCase();
   document.getElementById('modalFormBody').style.display = 'block';
@@ -387,6 +387,10 @@ function closeClaimModal() {
 
 function submitClaimForm(e) {
   e.preventDefault();
+  const bizInput = e.target.querySelector('input[type="text"]');
+  const bizName = bizInput ? bizInput.value.trim() : 'Your Business';
+  document.getElementById('ctrlBusiness').value = bizName;
+  renderWidgetStudio();
   document.getElementById('modalFormBody').style.display = 'none';
   document.getElementById('modalSuccessBody').style.display = 'block';
 }
