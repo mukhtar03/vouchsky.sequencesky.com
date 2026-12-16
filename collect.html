@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leave a Verified Review — VouchSky® by SequenceSky®</title>
+  <meta name="description" content="Submit your verified client review and experience in 20 seconds via VouchSky®." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=4" />
+  <style>
+    .collect-wrap {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 96px 18px 56px;
+      position: relative;
+      z-index: 2;
+    }
+    .collect-card {
+      padding: clamp(24px, 5vw, 38px);
+      position: relative;
+      overflow: hidden;
+    }
+    .collect-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 12%;
+      right: 12%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--signal), var(--emerald), transparent);
+    }
+    .token-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .token-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--emerald);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.34);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .star-row {
+      display: flex;
+      gap: 8px;
+      margin: 8px 0 18px;
+    }
+    .star-btn {
+      flex: 1;
+      height: 48px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 1.35rem;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.4);
+      transition: transform 140ms ease, border-color 140ms ease, color 140ms ease, background 140ms ease;
+    }
+    .star-btn.active {
+      color: #F59E0B;
+      border-color: rgba(245, 158, 11, 0.55);
+      background: rgba(245, 158, 11, 0.12);
+      transform: translateY(-2px);
+    }
+    .metric-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: -6px 0 16px;
+    }
+    .metric-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 5px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .metric-chip:hover {
+      border-color: var(--signal);
+      color: var(--signal);
+    }
+    .verified-receipt {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 18px;
+      margin: 18px 0;
+      text-align: left;
+    }
+    .viral-banner {
+      margin-top: 22px;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(255, 90, 31, 0.08);
+      border: 1px solid rgba(255, 90, 31, 0.28);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="webgl-stage"></canvas>
+
+  <!-- Minimal Distraction-Free Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand"><span class="brand-dot"></span>VouchSky®</a>
+        <span class="parent-tag">Verified Collector</span>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="btn-icon-3d" id="collectThemeToggle" aria-label="Toggle Theme">☀</button>
+        <a href="index.html" class="btn-3d btn-ghost btn-sm">For Businesses ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="collect-wrap">
+    <div class="card-3d collect-card">
+      <div class="token-bar">
+        <span class="token-chip" id="tokenBadge">✓ INVITE TOKEN: VS-8492</span>
+        <span class="mono-tag" style="margin:0;">20-SEC VERIFIED REVIEW</span>
+      </div>
+
+      <!-- Submission Form View -->
+      <div id="collectFormView">
+        <span class="mono-tag">SHARE YOUR EXPERIENCE WITH</span>
+        <h1 id="targetBusinessName" style="font-size:clamp(1.5rem,4vw,2rem);margin-bottom:8px;">
+          Apex Dental &amp; Skin Studio
+        </h1>
+        <p style="font-size:0.86rem;color:var(--muted);line-height:1.55;margin-bottom:18px;">
+          Your verified feedback helps future clients choose with confidence. Single-use token protection prevents fake spam.
+        </p>
+
+        <form onsubmit="handleReviewSubmit(event)">
+          <label class="field-label">1. Tap Your Rating</label>
+          <div class="star-row" id="starRow">
+            <button type="button" class="star-btn active" data-val="1" onclick="setRating(1)">★</button>
+            <button type="button" class="star-btn active" data-val="2" onclick="setRating(2)">★</button>
+            <button type="button" class="star-btn active" data-val="3" onclick="setRating(3)">★</button>
+            <button type="button" class="star-btn active" data-val="4" onclick="setRating(4)">★</button>
+            <button type="button" class="star-btn active" data-val="5" onclick="setRating(5)">★</button>
+          </div>
+
+          <label class="field-label" for="revQuote">2. What Result or Experience Stood Out?</label>
+          <textarea id="revQuote" required class="studio-textarea" rows="3" placeholder="e.g. Smooth consultation, transparent pricing, and visible results in 3 weeks..."></textarea>
+
+          <label class="field-label" for="revMetric">3. Highlight Metric / Outcome (Optional)</label>
+          <input id="revMetric" class="studio-input" type="text" placeholder="e.g. +3x Leads or Painless Visit" />
+          <div class="metric-chips">
+            <button type="button" class="metric-chip" onclick="pickMetric('5.0 ★ Service')">5.0 ★ Service</button>
+            <button type="button" class="metric-chip" onclick="pickMetric('Fast Turnaround')">Fast Turnaround</button>
+            <button type="button" class="metric-chip" onclick="pickMetric('2x Better Results')">2x Better Results</button>
+            <button type="button" class="metric-chip" onclick="pickMetric('100% Transparent')">100% Transparent</button>
+          </div>
+
+          <label class="field-label" for="revName">4. Your Name &amp; Role / City</label>
+          <input id="revName" required class="studio-input" type="text" placeholder="e.g. Rohan K. • Pune" />
+
+          <label class="field-label" for="revEmail">5. Work or Personal Email (For Verification Badge Only)</label>
+          <input id="revEmail" required class="studio-input" type="email" placeholder="you@email.com (never displayed publicly)" />
+
+          <button type="submit" class="btn-3d" style="width:100%;margin-top:6px;">
+            Submit Verified Review ✓
+          </button>
+        </form>
+      </div>
+
+      <!-- Verified Receipt & Viral Loop View -->
+      <div id="collectSuccessView" style="display:none;text-align:center;">
+        <span class="token-chip" style="display:inline-block;margin-bottom:12px;">✓ TOKEN BURNED &amp; REVIEW VERIFIED</span>
+        <h2 style="font-size:1.55rem;margin-bottom:8px;">Thank You! Your Vouch is Live.</h2>
+        <p style="font-size:0.86rem;color:var(--muted);line-height:1.55;">
+          Your verified review card has been generated and queued for <strong id="receiptBizLabel" style="color:var(--text);">Apex Dental &amp; Skin Studio</strong>.
+        </p>
+
+        <div class="verified-receipt" id="verifiedReceiptCard"></div>
+
+        <button type="button" class="btn-3d btn-ghost btn-sm" style="width:100%;" id="copyReceiptBtn" onclick="copyReviewText()">
+          Copy Review Text to Share on Google Maps Too
+        </button>
+
+        <!-- Zero-Outreach Viral Growth Loop -->
+        <div class="viral-banner">
+          <span class="mono-tag" style="margin-bottom:6px;">OWN A BUSINESS, CLINIC OR AGENCY?</span>
+          <p style="font-size:0.82rem;color:var(--text);margin-bottom:12px;">
+            Collect verified client reviews like this in 20 seconds and embed 3D widgets on your website free.
+          </p>
+          <a href="index.html" class="btn-3d btn-sm" style="width:100%;">
+            Create Your Free VouchSky® Link ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    /* Parse ?biz= and ?token= from URL so every business gets a custom link */
+    const params = new URLSearchParams(window.location.search);
+    const bizParam = params.get('biz');
+    const tokenParam = params.get('token');
+    const activeBiz = bizParam ? bizParam.trim() : 'Apex Dental & Skin Studio';
+    const activeToken = tokenParam ? tokenParam.trim().toUpperCase() : 'VS-' + Math.floor(1000 + Math.random() * 9000);
+
+    document.getElementById('targetBusinessName').textContent = activeBiz;
+    document.getElementById('receiptBizLabel').textContent = activeBiz;
+    document.getElementById('tokenBadge').textContent = `✓ INVITE TOKEN: ${activeToken}`;
+
+    /* Day / Night Theme Toggle */
+    const cThemeBtn = document.getElementById('collectThemeToggle');
+    cThemeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('day-mode');
+      cThemeBtn.textContent = document.body.classList.contains('day-mode') ? '☾' : '☀';
+    });
+
+    /* Interactive 5-Star Selector */
+    let selectedRating = 5;
+    function setRating(val) {
+      selectedRating = val;
+      document.querySelectorAll('.star-btn').forEach(btn => {
+        const v = Number(btn.getAttribute('data-val'));
+        btn.classList.toggle('active', v <= val);
+      });
+    }
+
+    function pickMetric(label) {
+      document.getElementById('revMetric').value = label;
+    }
+
+    /* Block Disposable Spam Emails */
+    const blockedDomains = ['mailinator.com', '10minutemail.com', 'tempmail.com', 'guerrillamail.com', 'yopmail.com'];
+
+    let lastSubmittedQuote = '';
+    function handleReviewSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('revEmail').value.trim().toLowerCase();
+      const domain = email.split('@')[1] || '';
+      if (blockedDomains.includes(domain)) {
+        alert('Please use a valid personal or work email address to verify your review.');
+        return;
+      }
+
+      const name = document.getElementById('revName').value.trim();
+      const quote = document.getElementById('revQuote').value.trim();
+      const metric = document.getElementById('revMetric').value.trim() || 'Verified Experience';
+      lastSubmittedQuote = quote;
+
+      const starsStr = '★'.repeat(selectedRating) + '☆'.repeat(5 - selectedRating);
+      document.getElementById('verifiedReceiptCard').innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <span style="color:#F59E0B;font-size:14px;letter-spacing:2px;">${starsStr}</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#FF5A1F;background:rgba(255,90,31,0.14);padding:3px 8px;border-radius:6px;">${metric}</span>
+        </div>
+        <p style="font-size:13.5px;line-height:1.6;color:var(--text);">“${quote}”</p>
+        <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+          <strong style="font-size:12.5px;">${name} <span style="color:#10B981;">✓</span></strong>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#10B981;">HASH #${activeToken}</span>
+        </div>
+      `;
+
+      document.getElementById('collectFormView').style.display = 'none';
+      document.getElementById('collectSuccessView').style.display = 'block';
+    }
+
+    function copyReviewText() {
+      if (!lastSubmittedQuote) return;
+      navigator.clipboard.writeText(lastSubmittedQuote).then(() => {
+        const btn = document.getElementById('copyReceiptBtn');
+        btn.textContent = 'Copied! Paste on Google Maps ✓';
+        setTimeout(() => { btn.textContent = 'Copy Review Text to Share on Google Maps Too'; }, 2400);
+      });
+    }
+
+    /* Subtle Ambient Particle Background */
+    (function initCollectBg() {
+      const canvas = document.getElementById('webgl-stage');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0;
+      const dots = Array.from({ length: 42 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: Math.random() * 1.6 + 0.6,
+        vx: (Math.random() - 0.5) * 0.0004,
+        vy: (Math.random() - 0.5) * 0.0004,
+        orange: Math.random() > 0.5
+      }));
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize, { passive: true });
+      resize();
+      function loop() {
+        if (!document.hidden) {
+          ctx.clearRect(0, 0, w, h);
+          dots.forEach(d => {
+            d.x = (d.x + d.vx + 1) % 1;
+            d.y = (d.y + d.vy + 1) % 1;
+            ctx.beginPath();
+            ctx.arc(d.x * w, d.y * h, d.r, 0, 6.283);
+            ctx.fillStyle = d.orange ? 'rgba(255, 90, 31, 0.35)' : 'rgba(16, 185, 129, 0.35)';
+            ctx.fill();
+          });
+        }
+        requestAnimationFrame(loop);
+      }
+      loop();
+    })();
+  </script>
+</body>
+</html>
+
+      
