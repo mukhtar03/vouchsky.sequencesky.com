@@ -389,6 +389,39 @@ function renderWidgetStudio(notify) {
 }
 
 function copySnippet() {
+  /* PASTE THESE 5 LINES RIGHT BEFORE embedSnippet */
+  const collectUrl = `${window.location.origin}${window.location.pathname.replace(/index\.html$/, '')}collect.html?biz=${encodeURIComponent(biz)}`;
+  const collectOut = document.getElementById('collectLinkOutput');
+  const openBtn = document.getElementById('openCollectBtn');
+  if (collectOut) collectOut.textContent = collectUrl;
+  if (openBtn) openBtn.href = collectUrl;
+
+  document.getElementById('embedSnippet').textContent =
+    `<script src="https://vouchsky.sequencesky.com/w/embed.js" data-slug="${slug}" data-theme="${widgetConfig.theme}" data-layout="${widgetConfig.layout}" async><\/script>`;
+
+  if (notify) flashPreviewUpdate('UPDATED ✓');
+}
+
+function copySnippet() {
+  const code = document.getElementById('embedSnippet').textContent;
+  navigator.clipboard.writeText(code).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = 'Copied ✓';
+    setTimeout(() => { btn.textContent = 'Copy Snippet'; }, 1800);
+  });
+}
+
+/* PASTE THIS FUNCTION RIGHT AFTER copySnippet() */
+function copyCollectLink() {
+  const url = document.getElementById('collectLinkOutput').textContent;
+  navigator.clipboard.writeText(url).then(() => {
+    const btn = document.getElementById('copyCollectBtn');
+    btn.textContent = 'Copied ✓';
+    setTimeout(() => { btn.textContent = 'Copy Link'; }, 1800);
+  });
+}
+
+  
   const code = document.getElementById('embedSnippet').textContent;
   navigator.clipboard.writeText(code).then(() => {
     const btn = document.getElementById('copyBtn');
