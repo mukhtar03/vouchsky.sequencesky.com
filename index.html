@@ -8,81 +8,88 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=1" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
-<body data-scene="trust-prism">
+<body data-scene="trust-helix">
   <canvas id="webgl-stage"></canvas>
 
-  <!-- SequenceSky® HUD Topbar -->
+  <!-- Clean 3D Topbar (DEPTH pill removed, zero overlap) -->
   <header class="topbar">
-    <div class="brand-group">
-      <a href="#top" class="brand"><span class="brand-dot"></span>VouchSky®</a>
-      <span class="parent-tag">by SequenceSky®</span>
-    </div>
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a href="#top" class="brand"><span class="brand-dot"></span>VouchSky®</a>
+        <span class="parent-tag">by SequenceSky®</span>
+      </div>
 
-    <nav class="nav-links" aria-label="Primary Navigation">
-      <a href="#top" class="active">01 / Overview</a>
-      <a href="#orbital-proof">02 / Orbital Proof</a>
-      <a href="#studio">03 / Widget Studio</a>
-      <a href="#trust-engine">04 / Anti-Fake</a>
-      <a href="#pricing">05 / Pricing</a>
-    </nav>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#top" class="active">01 / Overview</a>
+        <a href="#orbital-proof">02 / Proof Ring</a>
+        <a href="#studio">03 / Live Studio</a>
+        <a href="#trust-engine">04 / Anti-Fake</a>
+        <a href="#pricing">05 / Pricing</a>
+      </nav>
 
-    <div class="nav-actions">
-      <span class="hud-pill" id="studioClock">IST 00:00:00</span>
-      <span class="hud-pill" id="scrollHud">DEPTH 000%</span>
-      <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle Day/Night Mode">☀</button>
-      <button type="button" class="btn-3d btn-sm" onclick="openClaimModal('Starter Free ($0)')">Launch Free</button>
-      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open Menu">☰</button>
+      <div class="nav-actions">
+        <span class="hud-pill" id="studioClock">IST 00:00:00</span>
+        <button type="button" class="btn-icon-3d" id="themeToggle" aria-label="Toggle Day/Night Mode">☀</button>
+        <button type="button" class="btn-3d btn-sm" onclick="openClaimModal('Starter Free ($0)')">Launch Free</button>
+        <button type="button" class="btn-icon-3d menu-toggle" id="menuToggle" aria-label="Open Menu">☰</button>
+      </div>
     </div>
   </header>
 
   <div class="mobile-drawer" id="mobileDrawer">
     <a href="#top" class="active" onclick="closeMobileDrawer()">01 / OVERVIEW ↗</a>
-    <a href="#orbital-proof" onclick="closeMobileDrawer()">02 / ORBITAL PROOF CAROUSEL ↗</a>
+    <a href="#orbital-proof" onclick="closeMobileDrawer()">02 / ORBITAL PROOF RING ↗</a>
     <a href="#studio" onclick="closeMobileDrawer()">03 / LIVE WIDGET STUDIO ↗</a>
-    <a href="#trust-engine" onclick="closeMobileDrawer()">04 / ANTI-FAKE VERIFICATION ↗</a>
+    <a href="#trust-engine" onclick="closeMobileDrawer()">04 / ANTI-FAKE ENGINE ↗</a>
     <a href="#pricing" onclick="closeMobileDrawer()">05 / PRICING ↗</a>
     <a href="https://sequencesky.com" target="_blank" rel="noopener">SEQUENCESKY® PARENT STUDIO ↗</a>
-    <button type="button" class="btn-3d" style="margin-top:6px;" onclick="closeMobileDrawer(); openClaimModal('Starter Free ($0)')">Claim Your Free Link ↗</button>
+    <button type="button" class="btn-3d" style="width:100%;margin-top:6px;" onclick="closeMobileDrawer(); openClaimModal('Starter Free ($0)')">Claim Your Free Link ↗</button>
   </div>
 
   <main id="top">
     <!-- 3D Opening Wordmark Stage -->
     <section class="opening-stage">
-      <span class="hero-eyebrow">VERIFIED CLIENT PROOF • A SEQUENCESKY® PRODUCT</span>
-      <div class="wordmark-hero" id="heroWordmark">VouchSky®</div>
-      <p class="hero-sub">
-        The zero-bloat review &amp; ROI case-study engine for clinics, agencies, and founders. Collect verified client proof in 20 seconds and embed 3D carousels anywhere.
-      </p>
-      <span class="scroll-cue">↓ Scroll to Explore</span>
+      <div class="hero-content">
+        <span class="hero-eyebrow">VERIFIED CLIENT PROOF • A SEQUENCESKY® PRODUCT</span>
+        <h1 class="wordmark-hero" id="heroWordmark">VouchSky®</h1>
+        <p class="hero-sub">
+          The zero-bloat review &amp; ROI case-study engine for clinics, agencies, and founders. Collect verified client proof in 20 seconds and embed 3D carousels anywhere.
+        </p>
+        <div class="hero-cta-wrap">
+          <button type="button" class="btn-3d" onclick="openClaimModal('Starter Free ($0)')">Create Free Trust Link ↗</button>
+          <a href="#studio" class="btn-3d btn-ghost">Try Live 3D Studio</a>
+        </div>
+        <span class="scroll-cue">↓ Scroll to Explore</span>
+      </div>
     </section>
 
-    <!-- 00 / Mission Box -->
+    <!-- 00 / Mission Box (3D Interactive Card) -->
     <section class="section">
-      <div class="mission-box">
+      <div class="card-3d mission-box">
         <span class="mono-tag">00 / VOUCHSKY® BY SEQUENCESKY® • TRUST INFRASTRUCTURE</span>
-        <h1>Turn verified customer wins into an autonomous conversion engine.</h1>
+        <h2>Turn verified customer wins into an autonomous conversion engine.</h2>
         <p>
           Static review screenshots look fake and expensive review suites lock basic features behind $59/month tiers. VouchSky® gives your business a single-use verified collection link, Google-indexed public trust profile, and sub-8KB 3D embed widgets that close buyers on sight.
         </p>
         <div class="cta-row">
-          <button type="button" class="btn-3d" onclick="openClaimModal('Starter Free ($0)')">Create Free Trust Link ↗</button>
-          <a href="#studio" class="btn-3d btn-ghost">Open Live Widget Studio</a>
+          <button type="button" class="btn-3d" onclick="openClaimModal('Starter Free ($0)')">Reserve Your Link ↗</button>
+          <a href="#orbital-proof" class="btn-3d btn-ghost">Inspect Live Proof Ring</a>
         </div>
       </div>
     </section>
 
-    <!-- 01 / Orbital Ring 3D Carousel -->
+    <!-- 01 / Orbital Ring 3D Carousel (Matches SequenceSky® Mobile & Web Ring) -->
     <section class="section" id="orbital-proof">
-      <span class="mono-tag" style="text-align:center;">01 / ORBITAL PROOF CAROUSEL — LIVE CLIENT STORIES</span>
-      <h2 class="silver-text" style="text-align:center;font-size:clamp(1.75rem,3.6vw,2.75rem);font-weight:800;">
-        Verified Reviews &amp; ROI Case Studies
-      </h2>
+      <div class="section-head">
+        <span class="mono-tag">01 / ORBITAL PROOF CAROUSEL — LIVE CLIENT STORIES</span>
+        <h2 class="silver-text">Verified Reviews &amp; ROI Case Studies</h2>
+      </div>
 
       <div class="ring-wrap" id="ringWrap">
         <div class="ring-stage">
-          <div class="ring-card active">
+          <div class="card-3d ring-card active">
             <div class="ring-card-header">
               <span class="mono-tag" style="margin:0;">CASE 01 • HEALTHCARE &amp; CLINICS</span>
               <span class="roi-pill">+3.1x Patient Bookings</span>
@@ -93,14 +100,14 @@
             </p>
             <div class="ring-footer">
               <div>
-                <strong style="font-size:0.9rem;">Dr. Ananya Deshmukh</strong>
-                <div style="font-size:0.78rem;color:var(--muted);">Founder, ClearSkin Clinic</div>
+                <strong>Dr. Ananya Deshmukh</strong>
+                <span>Founder, ClearSkin Clinic</span>
               </div>
               <span class="verified-badge">✓ Single-Use Token Verified</span>
             </div>
           </div>
 
-          <div class="ring-card next">
+          <div class="card-3d ring-card next">
             <div class="ring-card-header">
               <span class="mono-tag" style="margin:0;">CASE 02 • PERFORMANCE AGENCIES</span>
               <span class="roi-pill">-42% Cost Per Acquisition</span>
@@ -111,14 +118,14 @@
             </p>
             <div class="ring-footer">
               <div>
-                <strong style="font-size:0.9rem;">Vikram Malhotra</strong>
-                <div style="font-size:0.78rem;color:var(--muted);">Managing Partner, ScaleGrid Media</div>
+                <strong>Vikram Malhotra</strong>
+                <span>Managing Partner, ScaleGrid Media</span>
               </div>
               <span class="verified-badge">✓ Single-Use Token Verified</span>
             </div>
           </div>
 
-          <div class="ring-card">
+          <div class="card-3d ring-card">
             <div class="ring-card-header">
               <span class="mono-tag" style="margin:0;">CASE 03 • SAAS &amp; DIGITAL PRODUCTS</span>
               <span class="roi-pill">+28% Trial Conversion Lift</span>
@@ -129,14 +136,14 @@
             </p>
             <div class="ring-footer">
               <div>
-                <strong style="font-size:0.9rem;">Sneha Kulkarni</strong>
-                <div style="font-size:0.78rem;color:var(--muted);">Co-Founder, CartPulse SaaS</div>
+                <strong>Sneha Kulkarni</strong>
+                <span>Co-Founder, CartPulse SaaS</span>
               </div>
               <span class="verified-badge">✓ Single-Use Token Verified</span>
             </div>
           </div>
 
-          <div class="ring-card prev">
+          <div class="card-3d ring-card prev">
             <div class="ring-card-header">
               <span class="mono-tag" style="margin:0;">CASE 04 • REAL ESTATE &amp; HIGH-TICKET</span>
               <span class="roi-pill">47 Verified Buyer Vouches</span>
@@ -147,8 +154,8 @@
             </p>
             <div class="ring-footer">
               <div>
-                <strong style="font-size:0.9rem;">Rohan Joshi</strong>
-                <div style="font-size:0.78rem;color:var(--muted);">Director, PrimeNest Realty</div>
+                <strong>Rohan Joshi</strong>
+                <span>Director, PrimeNest Realty</span>
               </div>
               <span class="verified-badge">✓ Single-Use Token Verified</span>
             </div>
@@ -156,76 +163,77 @@
         </div>
 
         <div class="ring-nav">
-          <button type="button" class="ring-btn" id="ringPrev" aria-label="Previous Proof">←</button>
+          <button type="button" class="btn-icon-3d ring-btn" id="ringPrev" aria-label="Previous Proof">←</button>
           <span class="mono-tag" id="ringIndicator" style="margin:0;">01 / 04</span>
-          <button type="button" class="ring-btn" id="ringNext" aria-label="Next Proof">→</button>
+          <button type="button" class="btn-icon-3d ring-btn" id="ringNext" aria-label="Next Proof">→</button>
         </div>
       </div>
     </section>
-    <!-- 02 / Interactive Live Widget Studio -->
+
+        <!-- 02 / Interactive Live Widget Studio (100% Mobile & Web Responsive) -->
     <section class="section" id="studio">
-      <span class="mono-tag">02 / LIVE EMBED STUDIO — ZERO-CODE COMPILER</span>
-      <h2 class="silver-text" style="font-size:clamp(1.75rem,3.6vw,2.75rem);font-weight:800;">
-        Build Your Widget &amp; Copy the 1-Line Script
-      </h2>
+      <div class="section-head">
+        <span class="mono-tag">02 / LIVE EMBED STUDIO — ZERO-CODE COMPILER</span>
+        <h2 class="silver-text">Build Your Widget &amp; Copy the 1-Line Script</h2>
+      </div>
 
       <div class="studio-grid">
-        <div class="studio-panel">
+        <!-- Left Controls Panel -->
+        <div class="card-3d studio-panel">
           <label class="field-label" for="ctrlBusiness">Business / Clinic / Brand Name</label>
           <input id="ctrlBusiness" class="studio-input" type="text" value="Apex Dental &amp; Skin Studio" oninput="renderWidgetStudio()" />
 
           <label class="field-label">Widget Surface Theme</label>
           <div class="pill-group">
-            <button type="button" class="opt-pill active" id="th-obsidian" onclick="setStudioTheme('obsidian')">Obsidian</button>
-            <button type="button" class="opt-pill" id="th-light" onclick="setStudioTheme('light')">Day Light</button>
-            <button type="button" class="opt-pill" id="th-emerald" onclick="setStudioTheme('emerald')">Emerald</button>
+            <button type="button" class="opt-pill active" id="th-obsidian" onclick="setStudioTheme('obsidian', true)">Obsidian</button>
+            <button type="button" class="opt-pill" id="th-light" onclick="setStudioTheme('light', true)">Day Light</button>
+            <button type="button" class="opt-pill" id="th-emerald" onclick="setStudioTheme('emerald', true)">Emerald</button>
           </div>
 
           <label class="field-label">Layout Architecture</label>
           <div class="pill-group two-col">
-            <button type="button" class="opt-pill active" id="ly-grid" onclick="setStudioLayout('grid')">Wall of Love Grid</button>
-            <button type="button" class="opt-pill" id="ly-case" onclick="setStudioLayout('case')">ROI Case-Study Card</button>
+            <button type="button" class="opt-pill active" id="ly-grid" onclick="setStudioLayout('grid', true)">Wall Grid</button>
+            <button type="button" class="opt-pill" id="ly-case" onclick="setStudioLayout('case', true)">ROI Case Card</button>
           </div>
 
           <div class="toggle-row">
             <span>Show Emerald Verified Checkmarks</span>
-            <input type="checkbox" id="ctrlVerified" checked onchange="renderWidgetStudio()" />
+            <input type="checkbox" id="ctrlVerified" checked onchange="renderWidgetStudio(true)" />
           </div>
           <div class="toggle-row">
-            <span>Free Plan Badge (“Verified by VouchSky®”)</span>
-            <input type="checkbox" id="ctrlBadge" checked onchange="renderWidgetStudio()" />
+            <span>Free Badge (“Verified by VouchSky®”)</span>
+            <input type="checkbox" id="ctrlBadge" checked onchange="renderWidgetStudio(true)" />
           </div>
 
-          <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border);">
+          <div class="inject-box">
             <span class="field-label" style="color:var(--emerald);">+ Inject Live Test Review</span>
-            <input id="newAuthor" class="studio-input" type="text" placeholder="Client Name (e.g. Kabir S.)" style="margin-bottom:10px;" />
-            <input id="newMetric" class="studio-input" type="text" placeholder="ROI Metric (e.g. +3.5x Leads)" style="margin-bottom:10px;" />
-            <textarea id="newQuote" class="studio-textarea" rows="2" placeholder="Write a short client review..." style="margin-bottom:12px;"></textarea>
+            <input id="newAuthor" class="studio-input" type="text" placeholder="Client Name (e.g. Kabir S.)" />
+            <input id="newMetric" class="studio-input" type="text" placeholder="ROI Metric (e.g. +3.5x Leads)" />
+            <textarea id="newQuote" class="studio-textarea" rows="2" placeholder="Write a short client review..."></textarea>
             <button type="button" class="btn-3d btn-ghost btn-sm" style="width:100%;" onclick="addLiveReview()">Add to Live Preview +</button>
           </div>
         </div>
 
-        <div>
-          <div class="preview-browser">
+        <!-- Right Live Preview + Embed Code -->
+        <div class="studio-right">
+          <div class="card-3d preview-browser" id="previewBrowserCard">
             <div class="browser-bar">
               <div class="dots">
                 <span style="background:#EF4444;"></span>
                 <span style="background:#F59E0B;"></span>
                 <span style="background:#10B981;"></span>
               </div>
-              <span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--muted);" id="previewDomain">
+              <span class="browser-url" id="previewDomain">
                 vouchsky.sequencesky.com/v/apex-dental-skin-studio
               </span>
-              <span style="font-family:'JetBrains Mono',monospace;font-size:0.66rem;color:var(--emerald);">LIVE</span>
+              <span class="live-pill" id="studioStatusBadge">LIVE</span>
             </div>
             <div class="preview-canvas" id="previewCanvas"></div>
           </div>
 
-          <div class="embed-box">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-              <span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--muted);">
-                1-LINE EMBED SNIPPET (HTML, WORDPRESS, SHOPIFY, FRAMER)
-              </span>
+          <div class="card-3d embed-box">
+            <div class="embed-head">
+              <span class="mono-tag" style="margin:0;">1-LINE EMBED SNIPPET</span>
               <button type="button" class="btn-3d btn-sm" id="copyBtn" onclick="copySnippet()">Copy Snippet</button>
             </div>
             <div class="embed-code" id="embedSnippet"></div>
@@ -236,13 +244,13 @@
 
     <!-- 03 / Anti-Fake Verification Architecture -->
     <section class="section" id="trust-engine">
-      <span class="mono-tag">03 / ANTI-FAKE ARCHITECTURE — ZERO SPAM</span>
-      <h2 class="silver-text" style="font-size:clamp(1.75rem,3.6vw,2.75rem);font-weight:800;">
-        Engineered Against Fake Reviews &amp; Bots
-      </h2>
+      <div class="section-head">
+        <span class="mono-tag">03 / ANTI-FAKE ARCHITECTURE — ZERO SPAM</span>
+        <h2 class="silver-text">Engineered Against Fake Reviews &amp; Bots</h2>
+      </div>
 
       <div class="tri-grid">
-        <div class="feature-card">
+        <div class="card-3d feature-card">
           <span class="mono-tag">01 • TOKEN VERIFICATION</span>
           <h3>Single-Use Client Invite Links</h3>
           <p>
@@ -250,15 +258,15 @@
           </p>
         </div>
 
-        <div class="feature-card">
+        <div class="card-3d feature-card">
           <span class="mono-tag">02 • GOOGLE RICH SCHEMA</span>
           <h3>Public SEO Trust Profiles</h3>
           <p>
-            Every account gets a public verification page (<span style="font-family:'JetBrains Mono',monospace;font-size:0.8rem;">/v/your-brand</span>) with valid <span style="font-family:'JetBrains Mono',monospace;font-size:0.8rem;">AggregateRating</span> schema so Google indexes your proof.
+            Every account gets a public verification page (<span class="inline-mono">/v/your-brand</span>) with valid <span class="inline-mono">AggregateRating</span> schema so Google indexes your proof.
           </p>
         </div>
 
-        <div class="feature-card">
+        <div class="card-3d feature-card">
           <span class="mono-tag">03 • SUB-8KB SHADOW DOM</span>
           <h3>Zero CSS Clashes or Page Lag</h3>
           <p>
@@ -268,83 +276,90 @@
       </div>
     </section>
 
-    <!-- 04 / Pricing -->
+    <!-- 04 / 3D Pricing Section -->
     <section class="section" id="pricing">
-      <span class="mono-tag" style="text-align:center;">04 / TRANSPARENT PRICING</span>
-      <h2 class="silver-text" style="text-align:center;font-size:clamp(1.75rem,3.6vw,2.75rem);font-weight:800;">
-        Start Free Forever. Upgrade Once.
-      </h2>
+      <div class="section-head" style="text-align:center;">
+        <span class="mono-tag">04 / TRANSPARENT PRICING</span>
+        <h2 class="silver-text">Start Free Forever. Upgrade Once.</h2>
+      </div>
 
       <div class="two-grid">
-        <div class="feature-card">
-          <span class="mono-tag">STARTER • FREE FOREVER</span>
-          <h3>Launch &amp; Collect Proof</h3>
-          <div class="price-val">$0 <span style="font-size:0.95rem;font-weight:500;color:var(--muted);">/ forever</span></div>
-          <ul class="check-list">
-            <li>Up to 10 verified client reviews</li>
-            <li>1-tap WhatsApp &amp; QR collection link</li>
-            <li>Wall of Love &amp; Carousel embed widget</li>
-            <li>Public Google-indexed trust profile</li>
-            <li>Includes “Verified by VouchSky®” badge</li>
-          </ul>
+        <div class="card-3d pricing-card">
+          <div>
+            <span class="mono-tag">STARTER • FREE FOREVER</span>
+            <h3>Launch &amp; Collect Proof</h3>
+            <div class="price-val">$0 <span>/ forever</span></div>
+            <ul class="check-list">
+              <li>Up to 10 verified client reviews</li>
+              <li>1-tap WhatsApp &amp; QR collection link</li>
+              <li>Wall of Love &amp; Carousel embed widget</li>
+              <li>Public Google-indexed trust profile</li>
+              <li>Includes “Verified by VouchSky®” badge</li>
+            </ul>
+          </div>
           <button type="button" class="btn-3d btn-ghost" style="width:100%;" onclick="openClaimModal('Starter Free ($0)')">Start Free Now ↗</button>
         </div>
 
-        <div class="feature-card" style="border-color:var(--border-strong);">
-          <span class="mono-tag">EARLY-BIRD LIFETIME • PAY ONCE</span>
-          <h3>White-Label &amp; ROI Suite</h3>
-          <div class="price-val">$49 <span style="font-size:0.95rem;font-weight:500;color:var(--muted);">one-time (₹1,999)</span></div>
-          <ul class="check-list">
-            <li>Unlimited verified reviews &amp; client workspaces</li>
-            <li>Remove VouchSky® branding badge completely</li>
-            <li>Before &amp; After ROI Case-Study Cards</li>
-            <li>Single-use anti-fake invite token generator</li>
-            <li>Priority 24-hr Done-For-You setup by SequenceSky®</li>
-          </ul>
+        <div class="card-3d pricing-card featured-tier">
+          <div>
+            <div class="tier-top">
+              <span class="mono-tag" style="margin:0;">EARLY-BIRD LIFETIME</span>
+              <span class="roi-pill">PAY ONCE</span>
+            </div>
+            <h3 style="margin-top:10px;">White-Label &amp; ROI Suite</h3>
+            <div class="price-val">$49 <span>one-time (₹1,999)</span></div>
+            <ul class="check-list">
+              <li>Unlimited verified reviews &amp; client workspaces</li>
+              <li>Remove VouchSky® branding badge completely</li>
+              <li>Before &amp; After ROI Case-Study Cards</li>
+              <li>Single-use anti-fake invite token generator</li>
+              <li>Priority 24-hr Done-For-You setup by SequenceSky®</li>
+            </ul>
+          </div>
           <button type="button" class="btn-3d" style="width:100%;" onclick="openClaimModal('Early-Bird Lifetime Pro ($49)')">Lock In Lifetime Pro ↗</button>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- SequenceSky® Parent Company Footer -->
+  <!-- Aligned 3D Footer -->
   <footer>
     <div class="footer-row">
       <div>
         <a href="#top" class="brand"><span class="brand-dot"></span>VouchSky®</a>
-        <p style="color:var(--muted);font-size:0.82rem;margin-top:5px;">
-          Verified Client Proof &amp; Case-Study Engine • A <a href="https://sequencesky.com" style="color:var(--text);text-decoration:underline;">SequenceSky®</a> Product
+        <p class="footer-sub">
+          Verified Client Proof &amp; Case-Study Engine • A <a href="https://sequencesky.com" target="_blank" rel="noopener">SequenceSky®</a> Product
         </p>
       </div>
 
       <div class="socials" aria-label="Social Links">
-        <a href="https://wa.me" target="_blank" rel="noopener" aria-label="WhatsApp" class="social-link">
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.96 1.38-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.7-.17 1.38z"/></svg>
+        <a href="https://wa.me" target="_blank" rel="noopener" aria-label="WhatsApp" class="btn-icon-3d social-link">
+          <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.96 1.38-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.7-.17 1.38z"/></svg>
         </a>
-        <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" class="social-link">
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+        <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" class="btn-icon-3d social-link">
+          <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
         </a>
-        <a href="https://x.com" target="_blank" rel="noopener" aria-label="X" class="social-link">
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <a href="https://x.com" target="_blank" rel="noopener" aria-label="X" class="btn-icon-3d social-link">
+          <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
         </a>
-        <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn" class="social-link">
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn" class="btn-icon-3d social-link">
+          <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
         </a>
       </div>
 
-      <span style="color:var(--muted);font-size:0.78rem;">© 2026 VouchSky® • SequenceSky®</span>
+      <span class="footer-copy">© 2026 VouchSky® • SequenceSky®</span>
     </div>
   </footer>
 
   <!-- Claim / Activation Modal -->
   <div class="modal-backdrop" id="claimModal">
-    <div class="modal-card">
-      <button type="button" class="modal-close" onclick="closeClaimModal()">✕</button>
+    <div class="card-3d modal-card">
+      <button type="button" class="btn-icon-3d modal-close" onclick="closeClaimModal()">✕</button>
       <div id="modalFormBody">
         <span class="mono-tag" id="modalPlanTag">STARTER FREE ($0)</span>
         <h3 style="font-size:1.35rem;margin-bottom:8px;">Activate Your VouchSky® Link</h3>
         <p style="font-size:0.84rem;color:var(--muted);margin-bottom:18px;">
-          Reserve your verified collection URL (<span style="font-family:'JetBrains Mono',monospace;">/r/your-brand</span>) and launch your widget.
+          Reserve your verified collection URL (<span class="inline-mono">/r/your-brand</span>) and launch your widget.
         </p>
         <form onsubmit="submitClaimForm(event)">
           <label class="field-label">Business / Clinic / Brand Name</label>
@@ -367,7 +382,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=1"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
-
