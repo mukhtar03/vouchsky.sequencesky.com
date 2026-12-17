@@ -3,404 +3,449 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VouchSky® — Verified Client Proof &amp; Case-Study Engine | by SequenceSky®</title>
-  <meta name="description" content="VouchSky® by SequenceSky® turns verified client reviews and ROI case studies into ultra-fast 3D embeddable widgets and Google-indexed trust profiles." />
+  <title>SequenceSky OS — Get Found. Prove It. Close Automatically.</title>
+  <meta name="description" content="SequenceSky OS combines VouchSky® Reviews, Reputation Radar, AI Proof-Closer Chatbot, UGC Ad Studio, and 1-Click AI Agents in one connected growth platform." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=6" />
 </head>
-<body data-scene="orbital-prism">
-  <canvas id="webgl-stage"></canvas>
+<body>
+  <canvas id="os-stage"></canvas>
 
-  <!-- Clean Single Topbar -->
+  <!-- Unified Flagship Topbar -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand-group">
-        <a href="#top" class="brand"><span class="brand-dot"></span>VouchSky®</a>
-        <span class="parent-tag">by SequenceSky®</span>
+        <a href="#overview" class="brand" onclick="switchModule('overview')">
+          <span class="brand-orb"></span>SequenceSky OS
+        </a>
+        <span class="os-pill">POWERED BY VOUCHSKY®</span>
       </div>
 
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#top" class="active">01 / Overview</a>
-        <a href="#orbital-proof">02 / Proof Ring</a>
-        <a href="#studio">03 / Live Studio</a>
-        <a href="#trust-engine">04 / Anti-Fake</a>
-        <a href="#pricing">05 / Pricing</a>
-        <a href="collect.html?biz=SequenceSky+Studio">06 / Review Form ↗</a>
+      <nav class="nav-links" aria-label="OS Navigation">
+        <a href="#overview" class="nav-item active" data-mod="overview" onclick="switchModule('overview')">Overview</a>
+        <a href="#suite" class="nav-item" data-mod="vouchsky" onclick="switchModule('vouchsky')">Tools Suite</a>
+        <a href="#pricing" class="nav-item" onclick="scrollToId('pricing')">Pricing</a>
+        <a href="#company" class="nav-item" onclick="scrollToId('company')">About</a>
       </nav>
 
       <div class="nav-actions">
-        <span class="hud-pill" id="studioClock">IST 00:00:00</span>
-        <button type="button" class="btn-icon-3d" id="themeToggle" aria-label="Toggle Day/Night Mode">☀</button>
-        <button type="button" class="btn-3d btn-sm" onclick="openClaimModal('Starter Free ($0)')">Launch Free</button>
-        <button type="button" class="btn-icon-3d menu-toggle" id="menuToggle" aria-label="Open Menu">☰</button>
+        <button type="button" class="btn-icon" id="themeToggle" aria-label="Toggle Day/Night Mode">☀</button>
+        <button type="button" class="btn-primary btn-sm" onclick="openClaimModal('Starter Free ($0)')">Start Free ↗</button>
+        <button type="button" class="btn-icon menu-toggle" id="menuToggle" aria-label="Open Menu">☰</button>
       </div>
     </div>
   </header>
 
   <div class="mobile-drawer" id="mobileDrawer">
-    <a href="#top" class="active" onclick="closeMobileDrawer()">01 / OVERVIEW ↗</a>
-    <a href="#orbital-proof" onclick="closeMobileDrawer()">02 / ORBITAL PROOF RING ↗</a>
-    <a href="#studio" onclick="closeMobileDrawer()">03 / LIVE WIDGET STUDIO ↗</a>
-    <a href="#trust-engine" onclick="closeMobileDrawer()">04 / ANTI-FAKE ENGINE ↗</a>
-    <a href="#pricing" onclick="closeMobileDrawer()">05 / PRICING ↗</a>
-    <a href="collect.html?biz=SequenceSky+Studio" onclick="closeMobileDrawer()">06 / REVIEW FORM ↗</a>
-    <a href="https://sequencesky.com" target="_blank" rel="noopener">SEQUENCESKY® PARENT STUDIO ↗</a>
-    <button type="button" class="btn-3d" style="width:100%;margin-top:6px;" onclick="closeMobileDrawer(); openClaimModal('Starter Free ($0)')">Claim Your Free Link ↗</button>
+    <a href="#overview" onclick="switchModule('overview'); closeDrawer();">01 / Overview</a>
+    <a href="#suite" onclick="switchModule('vouchsky'); closeDrawer();">02 / VouchSky® Trust Engine</a>
+    <a href="#suite" onclick="switchModule('reputation'); closeDrawer();">03 / Reputation Radar</a>
+    <a href="#suite" onclick="switchModule('chatbot'); closeDrawer();">04 / AI Proof-Closer Bot</a>
+    <a href="#suite" onclick="switchModule('ugc'); closeDrawer();">05 / UGC Ad &amp; Reel Studio</a>
+    <a href="#suite" onclick="switchModule('agents'); closeDrawer();">06 / 1-Click AI Agents</a>
+    <a href="#pricing" onclick="scrollToId('pricing'); closeDrawer();">Pricing</a>
+    <a href="collect.html?biz=SequenceSky+OS" target="_blank">Open 20-Sec Review Form ↗</a>
+    <a href="google-review-link.html" target="_blank">Free Google QR Generator ↗</a>
   </div>
 
-  <main id="top">
-    <!-- 3D Opening Wordmark Stage -->
-    <section class="opening-stage">
-      <div class="hero-content">
-        <span class="hero-eyebrow">VERIFIED CLIENT PROOF • A SEQUENCESKY® PRODUCT</span>
-        <h1 class="wordmark-hero" id="heroWordmark">VouchSky®</h1>
-        <p class="hero-sub">
-          The zero-bloat review &amp; ROI case-study engine for clinics, agencies, and founders. Collect verified client proof in 20 seconds and embed 3D carousels anywhere.
+  <main id="overview">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-badge">
+        <span class="pulse-dot"></span> ONE CONNECTED ECOSYSTEM • ZERO CODE REQUIRED
+      </div>
+      <h1 class="hero-title">
+        Get Found.<br />
+        <span class="gradient-text">Prove It.</span><br />
+        Close Automatically.
+      </h1>
+      <p class="hero-sub">
+        Stop paying for five disconnected tools. <strong>SequenceSky OS</strong> unifies verified reviews (<strong>VouchSky®</strong>), reputation intelligence, AI sales chat, UGC ad creation, and 1-click automation inside one effortless command center.
+      </p>
+      <div class="hero-cta">
+        <button type="button" class="btn-primary" onclick="scrollToId('suite')">Explore All 6 Tools ↓</button>
+        <button type="button" class="btn-secondary" onclick="openClaimModal('Starter Free ($0)')">Create Free Workspace ↗</button>
+      </div>
+
+      <!-- Ecosystem Flow Bar -->
+      <div class="flow-strip">
+        <button type="button" class="flow-node active" onclick="switchModule('vouchsky'); scrollToId('suite');">
+          <span class="flow-num">01</span> Collect Proof
+        </button>
+        <span class="flow-arrow">→</span>
+        <button type="button" class="flow-node" onclick="switchModule('reputation'); scrollToId('suite');">
+          <span class="flow-num">02</span> Track Reputation
+        </button>
+        <span class="flow-arrow">→</span>
+        <button type="button" class="flow-node" onclick="switchModule('chatbot'); scrollToId('suite');">
+          <span class="flow-num">03</span> Close via AI Chat
+        </button>
+        <span class="flow-arrow">→</span>
+        <button type="button" class="flow-node" onclick="switchModule('ugc'); scrollToId('suite');">
+          <span class="flow-num">04</span> Generate UGC Ads
+        </button>
+        <span class="flow-arrow">→</span>
+        <button type="button" class="flow-node" onclick="switchModule('agents'); scrollToId('suite');">
+          <span class="flow-num">05</span> Automate Follow-Up
+        </button>
+      </div>
+    </section>
+
+    <!-- All-in-One Interactive Tool Suite & Separate Dashboards -->
+    <section class="section" id="suite">
+      <div class="section-head">
+        <span class="mono-tag">ALL-IN-ONE PLATFORM • 6 INTERCONNECTED WORKSPACES</span>
+        <h2>Every tool shares one database. Switch effortlessly.</h2>
+        <p class="section-desc">
+          Pick any category below to open its live dashboard preview. Every review collected in <strong>VouchSky®</strong> automatically powers your Reputation Radar, AI Chatbot, UGC Ads, and Agents.
         </p>
-        <div class="hero-cta-wrap">
-          <button type="button" class="btn-3d" onclick="openClaimModal('Starter Free ($0)')">Create Free Trust Link ↗</button>
-          <a href="#studio" class="btn-3d btn-ghost">Open 3D Widget Studio</a>
+      </div>
+
+      <!-- Tool Category Switcher -->
+      <div class="module-tabs" role="tablist" aria-label="SequenceSky OS Tools">
+        <button type="button" class="tab-btn active" data-tab="vouchsky" onclick="switchModule('vouchsky')">
+          <span class="tab-dot indigo"></span> VouchSky® Reviews
+        </button>
+        <button type="button" class="tab-btn" data-tab="reputation" onclick="switchModule('reputation')">
+          <span class="tab-dot cyan"></span> Reputation Radar
+        </button>
+        <button type="button" class="tab-btn" data-tab="chatbot" onclick="switchModule('chatbot')">
+          <span class="tab-dot emerald"></span> AI Proof-Closer
+        </button>
+        <button type="button" class="tab-btn" data-tab="ugc" onclick="switchModule('ugc')">
+          <span class="tab-dot indigo"></span> UGC Ad Studio
+        </button>
+        <button type="button" class="tab-btn" data-tab="agents" onclick="switchModule('agents')">
+          <span class="tab-dot cyan"></span> 1-Click AI Agents
+        </button>
+        <button type="button" class="tab-btn" data-tab="seo" onclick="switchModule('seo')">
+          <span class="tab-dot emerald"></span> Free SEO Tools
+        </button>
+      </div>
+
+            <!-- Dashboard 1: VouchSky® Trust & Widget Studio -->
+      <div class="module-panel active" id="mod-vouchsky">
+        <div class="studio-grid">
+          <div class="glass-card panel-pad">
+            <div class="panel-header">
+              <span class="status-badge indigo">MODULE 01 • LIVE</span>
+              <h3>VouchSky® Trust Engine</h3>
+              <p class="muted-sm">Collect verified 5-star reviews in 20 seconds via WhatsApp or QR and display them on your website with zero code clutter.</p>
+            </div>
+
+            <label class="field-label" for="ctrlBusiness">Business / Clinic / Agency Name</label>
+            <input id="ctrlBusiness" class="os-input" type="text" value="Apex Skin & Dental" oninput="renderStudio()" />
+
+            <label class="field-label">Widget Theme</label>
+            <div class="pill-row">
+              <button type="button" class="pill-opt active" id="th-carbon" onclick="setStudioTheme('carbon')">Carbon Dark</button>
+              <button type="button" class="pill-opt" id="th-pearl" onclick="setStudioTheme('pearl')">Pearl Light</button>
+              <button type="button" class="pill-opt" id="th-indigo" onclick="setStudioTheme('indigo')">Indigo Glass</button>
+            </div>
+
+            <label class="field-label">Layout Mode</label>
+            <div class="pill-row">
+              <button type="button" class="pill-opt active" id="ly-grid" onclick="setStudioLayout('grid')">Wall Grid</button>
+              <button type="button" class="pill-opt" id="ly-carousel" onclick="setStudioLayout('carousel')">3D Slider</button>
+              <button type="button" class="pill-opt" id="ly-case" onclick="setStudioLayout('case')">ROI Card</button>
+            </div>
+
+            <div class="link-actions">
+              <a id="openCollectBtn" href="collect.html?biz=Apex+Skin+%26+Dental" target="_blank" class="btn-secondary btn-sm">Open Collector ↗</a>
+              <button type="button" class="btn-primary btn-sm" id="copyCollectBtn" onclick="copyText('collectLinkOut', 'copyCollectBtn', 'Copy Review Link')">Copy Review Link</button>
+            </div>
+            <div class="code-box" id="collectLinkOut"></div>
+          </div>
+
+          <div class="studio-right">
+            <div class="glass-card preview-shell">
+              <div class="preview-bar">
+                <span class="dot-group"><i></i><i></i><i></i></span>
+                <span class="preview-url" id="previewUrl">vouchsky.sequencesky.com/v/apex-skin-dental</span>
+                <span class="status-badge emerald">LIVE</span>
+              </div>
+              <div class="preview-body" id="studioPreview"></div>
+            </div>
+
+            <div class="glass-card panel-pad" style="margin-top:16px;">
+              <div class="flex-between">
+                <span class="field-label" style="margin:0;">1-Line Website Embed Snippet</span>
+                <button type="button" class="btn-primary btn-sm" id="copyEmbedBtn" onclick="copyText('embedSnippetOut', 'copyEmbedBtn', 'Copy Snippet')">Copy Snippet</button>
+              </div>
+              <div class="code-box" id="embedSnippetOut" style="margin-top:10px;"></div>
+            </div>
+          </div>
         </div>
-        <span class="scroll-cue">↓ Scroll to Explore</span>
+
+        <div class="next-ref">
+          <div>
+            <span class="mono-tag" style="margin:0;">NEXT CONNECTED TOOL</span>
+            <strong>Module 02: Reputation Radar</strong> — Monitor Google &amp; web reviews and draft AI replies automatically.
+          </div>
+          <button type="button" class="btn-secondary btn-sm" onclick="switchModule('reputation')">Open Reputation Radar →</button>
+        </div>
+      </div>
+
+      <!-- Dashboard 2: Reputation Radar -->
+      <div class="module-panel" id="mod-reputation">
+        <div class="two-grid">
+          <div class="glass-card panel-pad">
+            <span class="status-badge cyan">MODULE 02 • INTELLIGENCE</span>
+            <h3>Omni-Channel Reputation Radar</h3>
+            <p class="muted-sm">Bring together your positive and negative reviews from Google, Practo, Justdial, and Trustpilot in one dashboard so you can spot complaints fast and protect your star rating.</p>
+            <div class="metric-row">
+              <div class="mini-stat"><span>Avg Rating</span><strong>4.86 ★</strong></div>
+              <div class="mini-stat"><span>Reply Speed</span><strong>1.4 hrs</strong></div>
+              <div class="mini-stat"><span>Shielded</span><strong>14 alerts</strong></div>
+            </div>
+            <label class="field-label">Paste a Customer Review to Draft an AI Reply</label>
+            <textarea id="repInput" class="os-textarea" rows="3" placeholder="e.g. Waiting time was 20 mins longer than expected, though the doctor was very helpful.">Waiting time was 20 mins longer than expected, though the doctor was very helpful.</textarea>
+            <button type="button" class="btn-primary btn-sm" onclick="draftReputationReply()">Generate SEO Owner Reply ✦</button>
+          </div>
+
+          <div class="glass-card panel-pad">
+            <span class="mono-tag">AI-GENERATED REPLY &amp; SENTIMENT</span>
+            <div class="sentiment-box" id="repSentiment">Sentiment: Mixed (Positive Care • Wait-Time Friction)</div>
+            <div class="reply-output" id="repReplyOut">
+              “Thank you for sharing your honest feedback! We are glad the doctor took great care of you, and we sincerely apologize for the 20-minute wait. We are adding staggered check-in slots this week so your next visit starts right on time.”
+            </div>
+            <p class="muted-sm" style="margin-top:14px;">Tip: 4–5★ reviews go straight to Google Maps + your VouchSky® widget; 1–3★ reviews alert your manager privately first.</p>
+          </div>
+        </div>
+        <div class="next-ref">
+          <div>
+            <span class="mono-tag" style="margin:0;">NEXT CONNECTED TOOL</span>
+            <strong>Module 03: AI Proof-Closer Chatbot</strong> — Answer visitor questions using your verified reviews.
+          </div>
+          <button type="button" class="btn-secondary btn-sm" onclick="switchModule('chatbot')">Open AI Proof-Closer →</button>
+        </div>
+      </div>
+
+      <!-- Dashboard 3: AI Proof-Closer Chatbot -->
+      <div class="module-panel" id="mod-chatbot">
+        <div class="two-grid">
+          <div class="glass-card panel-pad">
+            <span class="status-badge emerald">MODULE 03 • CONVERSION</span>
+            <h3>AI Proof-Closer Chatbot</h3>
+            <p class="muted-sm">Generic chatbots annoy visitors. Our bot reads your business details AND pulls matching <strong>VouchSky® verified reviews</strong> right inside the chat bubble before capturing the customer's WhatsApp number.</p>
+            <ul class="clean-list">
+              <li>Answers pricing, timeline, and trust questions 24/7</li>
+              <li>Shows real client proof cards inside chat replies</li>
+              <li>Syncs captured leads directly to your dashboard</li>
+            </ul>
+            <div class="quick-prompts">
+              <button type="button" class="pill-opt" onclick="askDemoBot('Is the treatment painful?')">“Is it painful?”</button>
+              <button type="button" class="pill-opt" onclick="askDemoBot('How fast do I see results?')">“How fast results?”</button>
+              <button type="button" class="pill-opt" onclick="askDemoBot('Can I book via WhatsApp?')">“Book on WhatsApp?”</button>
+            </div>
+          </div>
+
+          <div class="glass-card panel-pad chat-window">
+            <div class="chat-header">
+              <span class="pulse-dot"></span> Live Proof-Closer Demo
+            </div>
+            <div class="chat-feed" id="chatFeed">
+              <div class="chat-msg bot">Hi! Ask me anything about pricing, results, or booking—I'll back up every answer with verified client proof.</div>
+            </div>
+          </div>
+        </div>
+        <div class="next-ref">
+          <div>
+            <span class="mono-tag" style="margin:0;">NEXT CONNECTED TOOL</span>
+            <strong>Module 04: UGC Ad &amp; Reel Studio</strong> — Turn top 5-star reviews into ready-to-post ad scripts.
+          </div>
+          <button type="button" class="btn-secondary btn-sm" onclick="switchModule('ugc')">Open UGC Ad Studio →</button>
+        </div>
+      </div>
+
+      <!-- Dashboard 4: UGC Ad & Reel Studio -->
+      <div class="module-panel" id="mod-ugc">
+        <div class="two-grid">
+          <div class="glass-card panel-pad">
+            <span class="status-badge indigo">MODULE 04 • GROWTH</span>
+            <h3>UGC Ad Script &amp; Reel Studio</h3>
+            <p class="muted-sm">Turn any product or top VouchSky® review into scroll-stopping Instagram Reel hooks, Meta UGC scripts, and story-ready ad concepts in one click.</p>
+            <label class="field-label" for="ugcProduct">What Are You Promoting?</label>
+            <input id="ugcProduct" class="os-input" type="text" value="Laser Skin Glow Consultation" />
+            <label class="field-label" for="ugcResult">Best Verified Client Outcome</label>
+            <input id="ugcResult" class="os-input" type="text" value="Visible glow in 4 weeks with zero downtime" />
+            <button type="button" class="btn-primary btn-sm" onclick="generateUgcHooks()">Generate 3 High-Converting Hooks ✦</button>
+          </div>
+          <div class="glass-card panel-pad">
+            <span class="mono-tag">READY-TO-SHOOT UGC AD SCRIPTS</span>
+            <div id="ugcOutput" class="stack-list">
+              <div class="hook-card"><strong>Hook 1 (Problem):</strong> “Stop wasting money on creams that take 6 months—here's what gave visible glow in 4 weeks with zero downtime.”</div>
+              <div class="hook-card"><strong>Hook 2 (Proof):</strong> “We asked real clients about Laser Skin Glow Consultation. Here's their unfiltered 5-star result...”</div>
+              <div class="hook-card"><strong>Hook 3 (Offer):</strong> “Want faster results without guesswork? Tap below to claim your slot and see verified before/after proof.”</div>
+            </div>
+          </div>
+        </div>
+        <div class="next-ref">
+          <div>
+            <span class="mono-tag" style="margin:0;">NEXT CONNECTED TOOL</span>
+            <strong>Module 05: 1-Click AI Agents</strong> — Put review requests and lead follow-up on autopilot.
+          </div>
+          <button type="button" class="btn-secondary btn-sm" onclick="switchModule('agents')">Open AI Agents →</button>
+        </div>
+      </div>
+
+      <!-- Dashboard 5: 1-Click AI Agents -->
+      <div class="module-panel" id="mod-agents">
+        <div class="tri-grid">
+          <div class="glass-card panel-pad">
+            <span class="status-badge cyan">AGENT 01</span>
+            <h3>Missed-Lead Follow-Up</h3>
+            <p class="muted-sm">Automatically replies to website or WhatsApp inquiries within 60 seconds with your booking link and top 5-star review.</p>
+            <button type="button" class="btn-secondary btn-sm" style="width:100%;margin-top:16px;" onclick="toggleAgent(this)">Activate Agent</button>
+          </div>
+          <div class="glass-card panel-pad">
+            <span class="status-badge emerald">AGENT 02</span>
+            <h3>Auto Review Requester</h3>
+            <p class="muted-sm">Triggers a polite 1-tap VouchSky® collection invite on WhatsApp right after every completed visit or purchase.</p>
+            <button type="button" class="btn-secondary btn-sm" style="width:100%;margin-top:16px;" onclick="toggleAgent(this)">Activate Agent</button>
+          </div>
+          <div class="glass-card panel-pad">
+            <span class="status-badge indigo">AGENT 03</span>
+            <h3>Daily Reputation Watcher</h3>
+            <p class="muted-sm">Flags any 1–3★ rating immediately and prepares an empathetic response draft for one-tap approval.</p>
+            <button type="button" class="btn-secondary btn-sm" style="width:100%;margin-top:16px;" onclick="toggleAgent(this)">Activate Agent</button>
+          </div>
+        </div>
+        <div class="next-ref">
+          <div>
+            <span class="mono-tag" style="margin:0;">NEXT CONNECTED TOOL</span>
+            <strong>Module 06: Free SEO &amp; Utility Tools</strong> — Ready-to-use live pages already deployed on this repo.
+          </div>
+          <button type="button" class="btn-secondary btn-sm" onclick="switchModule('seo')">Open Free SEO Tools →</button>
+        </div>
+      </div>
+
+      <!-- Dashboard 6: Free SEO Tools (Live Interconnected Pages) -->
+      <div class="module-panel" id="mod-seo">
+        <div class="two-grid">
+          <div class="glass-card panel-pad">
+            <span class="status-badge emerald">LIVE PAGE • ZERO LOGIN</span>
+            <h3>20-Second Verified Review Collector</h3>
+            <p class="muted-sm">Send customers straight to a distraction-free mobile form that verifies their rating, tags an outcome, and builds their proof card.</p>
+            <a href="collect.html?biz=SequenceSky+OS" target="_blank" class="btn-primary btn-sm" style="margin-top:16px;">Open collect.html ↗</a>
+          </div>
+          <div class="glass-card panel-pad">
+            <span class="status-badge cyan">LIVE PAGE • SEO MAGNET</span>
+            <h3>Google Review Link &amp; QR Generator</h3>
+            <p class="muted-sm">Generate a direct Google review link, printable desk QR code, and ready-to-send WhatsApp message in 10 seconds.</p>
+            <a href="google-review-link.html" target="_blank" class="btn-primary btn-sm" style="margin-top:16px;">Open google-review-link.html ↗</a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 00 / Mission Box -->
-    <section class="section">
-      <div class="card-3d mission-box">
-        <span class="mono-tag">00 / VOUCHSKY® BY SEQUENCESKY® • TRUST INFRASTRUCTURE</span>
-        <h2>Turn verified customer wins into an autonomous conversion engine.</h2>
-        <p>
-          Static review screenshots look fake and bloated review suites lock basic features behind $59/month tiers. VouchSky® gives your business a single-use verified collection link, Google-indexed public trust profile, and sub-8KB 3D embed widgets that close buyers on sight.
-        </p>
-        <div class="cta-row">
-          <button type="button" class="btn-3d" onclick="openClaimModal('Starter Free ($0)')">Reserve Your Link ↗</button>
-          <a href="collect.html?biz=SequenceSky+Studio" class="btn-3d btn-ghost">Test 20-Sec Review Form ↗</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 01 / Orbital Ring 3D Carousel -->
-    <section class="section" id="orbital-proof">
-      <div class="section-head">
-        <span class="mono-tag">01 / ORBITAL PROOF CAROUSEL — LIVE CLIENT STORIES</span>
-        <h2 class="silver-text">Verified Reviews &amp; ROI Case Studies</h2>
-      </div>
-
-      <div class="ring-wrap" id="ringWrap">
-        <div class="ring-stage">
-          <div class="card-3d ring-card active">
-            <div class="ring-card-header">
-              <span class="mono-tag" style="margin:0;">CASE 01 • HEALTHCARE &amp; CLINICS</span>
-              <span class="roi-pill">+3.1x Patient Bookings</span>
-            </div>
-            <h3>“Patients scan our desk QR code and leave a verified review in 20 seconds.”</h3>
-            <p>
-              ClearSkin Laser Clinic replaced static Instagram screenshots with a VouchSky® 3D Wall of Love directly above their consultation form, tripling weekly appointment bookings.
-            </p>
-            <div class="ring-footer">
-              <div>
-                <strong>Dr. Ananya Deshmukh</strong>
-                <span>Founder, ClearSkin Clinic</span>
-              </div>
-              <span class="verified-badge">✓ Single-Use Token Verified</span>
-            </div>
-          </div>
-
-          <div class="card-3d ring-card next">
-            <div class="ring-card-header">
-              <span class="mono-tag" style="margin:0;">CASE 02 • PERFORMANCE AGENCIES</span>
-              <span class="roi-pill">-42% Cost Per Acquisition</span>
-            </div>
-            <h3>“Embedding before-and-after ROI cards next to our calendar closed 4 retainers.”</h3>
-            <p>
-              ScaleGrid Media stopped sending 12-page PDF case studies. Prospects now inspect verified client ROAS metrics directly on their landing page before booking a call.
-            </p>
-            <div class="ring-footer">
-              <div>
-                <strong>Vikram Malhotra</strong>
-                <span>Managing Partner, ScaleGrid Media</span>
-              </div>
-              <span class="verified-badge">✓ Single-Use Token Verified</span>
-            </div>
-          </div>
-
-          <div class="card-3d ring-card">
-            <div class="ring-card-header">
-              <span class="mono-tag" style="margin:0;">CASE 03 • SAAS &amp; DIGITAL PRODUCTS</span>
-              <span class="roi-pill">+28% Trial Conversion Lift</span>
-            </div>
-            <h3>“Senja wanted $59/mo for multi-project embeds. VouchSky® loaded in under 8KB.”</h3>
-            <p>
-              CartPulse migrated 140 customer reviews in minutes without slowing down Core Web Vitals, gaining instant Google star snippets on their public trust page.
-            </p>
-            <div class="ring-footer">
-              <div>
-                <strong>Sneha Kulkarni</strong>
-                <span>Co-Founder, CartPulse SaaS</span>
-              </div>
-              <span class="verified-badge">✓ Single-Use Token Verified</span>
-            </div>
-          </div>
-
-          <div class="card-3d ring-card prev">
-            <div class="ring-card-header">
-              <span class="mono-tag" style="margin:0;">CASE 04 • REAL ESTATE &amp; HIGH-TICKET</span>
-              <span class="roi-pill">47 Verified Buyer Vouches</span>
-            </div>
-            <h3>“Every buyer review is tied to a real booking token—zero competitor spam.”</h3>
-            <p>
-              PrimeNest Realty sends a 1-tap WhatsApp invite at handover. Verified buyer stories now rank on Google whenever prospects search their brand name.
-            </p>
-            <div class="ring-footer">
-              <div>
-                <strong>Rohan Joshi</strong>
-                <span>Director, PrimeNest Realty</span>
-              </div>
-              <span class="verified-badge">✓ Single-Use Token Verified</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="ring-nav">
-          <button type="button" class="btn-icon-3d ring-btn" id="ringPrev" aria-label="Previous Proof">←</button>
-          <span class="mono-tag" id="ringIndicator" style="margin:0;">01 / 04</span>
-          <button type="button" class="btn-icon-3d ring-btn" id="ringNext" aria-label="Next Proof">→</button>
-        </div>
-      </div>
-    </section>
-
-        <!-- 02 / Interactive Live Widget Studio -->
-    <section class="section" id="studio">
-      <div class="section-head">
-        <span class="mono-tag">02 / LIVE EMBED STUDIO — ZERO-CODE COMPILER</span>
-        <h2 class="silver-text">Build Your Widget &amp; Copy Your Links</h2>
-      </div>
-
-      <div class="studio-grid">
-        <!-- Left Controls Panel -->
-        <div class="card-3d studio-panel">
-          <label class="field-label" for="ctrlBusiness">Business / Clinic / Brand Name</label>
-          <input id="ctrlBusiness" class="studio-input" type="text" value="Apex Dental &amp; Skin Studio" oninput="renderWidgetStudio(false)" />
-
-          <label class="field-label">Widget Surface Theme</label>
-          <div class="pill-group">
-            <button type="button" class="opt-pill active" id="th-obsidian" onclick="setStudioTheme('obsidian')">Obsidian</button>
-            <button type="button" class="opt-pill" id="th-light" onclick="setStudioTheme('light')">Day Light</button>
-            <button type="button" class="opt-pill" id="th-signal" onclick="setStudioTheme('signal')">Signal Pro</button>
-          </div>
-
-          <label class="field-label">Layout Architecture</label>
-          <div class="pill-group">
-            <button type="button" class="opt-pill active" id="ly-grid" onclick="setStudioLayout('grid')">Wall Grid</button>
-            <button type="button" class="opt-pill" id="ly-carousel" onclick="setStudioLayout('carousel')">3D Slider</button>
-            <button type="button" class="opt-pill" id="ly-case" onclick="setStudioLayout('case')">ROI Card</button>
-          </div>
-
-          <div class="toggle-row">
-            <span>Emerald Verified Checkmarks</span>
-            <input type="checkbox" id="ctrlVerified" checked onchange="renderWidgetStudio(true)" />
-          </div>
-          <div class="toggle-row">
-            <span>Badge (“Verified by VouchSky®”)</span>
-            <input type="checkbox" id="ctrlBadge" checked onchange="renderWidgetStudio(true)" />
-          </div>
-
-          <div class="inject-box">
-            <span class="field-label" style="color:var(--signal);">+ Inject Live Test Review</span>
-            <input id="newAuthor" class="studio-input" type="text" placeholder="Client Name (e.g. Kabir S.)" />
-            <input id="newMetric" class="studio-input" type="text" placeholder="ROI Metric (e.g. +3.5x Leads)" />
-            <textarea id="newQuote" class="studio-textarea" rows="2" placeholder="Write a short client review..."></textarea>
-            <button type="button" class="btn-3d btn-ghost btn-sm" style="width:100%;" onclick="addLiveReview()">Add to Live Preview +</button>
-          </div>
-        </div>
-
-        <!-- Right Live Preview + Customer Link + Embed Code (Single Clean Set) -->
-        <div class="studio-right">
-          <div class="card-3d preview-browser" id="previewBrowserCard">
-            <div class="browser-bar">
-              <div class="dots">
-                <span style="background:#EF4444;"></span>
-                <span style="background:#F59E0B;"></span>
-                <span style="background:#10B981;"></span>
-              </div>
-              <span class="browser-url" id="previewDomain">
-                vouchsky.sequencesky.com/v/apex-dental-skin-studio
-              </span>
-              <span class="live-pill" id="studioStatusBadge">LIVE</span>
-            </div>
-            <div class="preview-canvas" id="previewCanvas"></div>
-          </div>
-
-          <div class="card-3d embed-box" style="margin-top:16px;">
-            <div class="embed-head">
-              <span class="mono-tag" style="margin:0;">1. YOUR CUSTOMER REVIEW LINK (SEND ON WHATSAPP)</span>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <a id="openCollectBtn" href="collect.html?biz=Apex+Dental+%26+Skin+Studio" target="_blank" class="btn-3d btn-ghost btn-sm">Open Form ↗</a>
-                <button type="button" class="btn-3d btn-sm" id="copyCollectBtn" onclick="copyCollectLink()">Copy Link</button>
-              </div>
-            </div>
-            <div class="embed-code" id="collectLinkOutput">https://mukhtar03.github.io/vouchsky/collect.html?biz=Apex+Dental+%26+Skin+Studio</div>
-          </div>
-
-          <div class="card-3d embed-box" style="margin-top:16px;">
-            <div class="embed-head">
-              <span class="mono-tag" style="margin:0;">2. 1-LINE WEBSITE EMBED SNIPPET</span>
-              <button type="button" class="btn-3d btn-sm" id="copyBtn" onclick="copySnippet()">Copy Snippet</button>
-            </div>
-            <div class="embed-code" id="embedSnippet"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03 / Anti-Fake Verification Architecture -->
-    <section class="section" id="trust-engine">
-      <div class="section-head">
-        <span class="mono-tag">03 / ANTI-FAKE ARCHITECTURE — ZERO SPAM</span>
-        <h2 class="silver-text">Engineered Against Fake Reviews &amp; Bots</h2>
-      </div>
-
-      <div class="tri-grid">
-        <div class="card-3d feature-card">
-          <span class="mono-tag">01 • TOKEN VERIFICATION</span>
-          <h3>Single-Use Client Invite Links</h3>
-          <p>
-            Generate expiring 1-tap WhatsApp or QR links per customer. Once submitted, the token burns automatically—preventing duplicate reviews or bot floods.
-          </p>
-        </div>
-
-        <div class="card-3d feature-card">
-          <span class="mono-tag">02 • GOOGLE RICH SCHEMA</span>
-          <h3>Public SEO Trust Profiles</h3>
-          <p>
-            Every account gets a public verification page (<span class="inline-mono">/v/your-brand</span>) with valid <span class="inline-mono">AggregateRating</span> schema so Google indexes your proof.
-          </p>
-        </div>
-
-        <div class="card-3d feature-card">
-          <span class="mono-tag">03 • SUB-8KB SHADOW DOM</span>
-          <h3>Zero CSS Clashes or Page Lag</h3>
-          <p>
-            Served globally via Cloudflare Edge inside an isolated Shadow DOM container—never breaking your site fonts or slowing down mobile PageSpeed scores.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04 / 3D Pricing Section -->
+    <!-- Transparent Pricing -->
     <section class="section" id="pricing">
       <div class="section-head" style="text-align:center;">
-        <span class="mono-tag">04 / TRANSPARENT PRICING</span>
-        <h2 class="silver-text">Start Free Forever. Upgrade Once.</h2>
+        <span class="mono-tag">SIMPLE, TRANSPARENT PRICING</span>
+        <h2>Start Free. Upgrade Once as You Scale.</h2>
       </div>
-
-      <div class="two-grid">
-        <div class="card-3d pricing-card">
+      <div class="tri-grid">
+        <div class="glass-card price-card">
           <div>
-            <span class="mono-tag">STARTER • FREE FOREVER</span>
-            <h3>Launch &amp; Collect Proof</h3>
-            <div class="price-val">$0 <span>/ forever</span></div>
-            <ul class="check-list">
-              <li>Up to 10 verified client reviews</li>
-              <li>1-tap WhatsApp &amp; QR collection link</li>
-              <li>Wall of Love &amp; 3D Carousel embed widget</li>
-              <li>Public Google-indexed trust profile</li>
-              <li>Includes “Verified by VouchSky®” badge</li>
+            <span class="mono-tag">STARTER</span>
+            <h3>Free Forever</h3>
+            <div class="price-val">$0<span> / forever</span></div>
+            <ul class="clean-list">
+              <li>Up to 10 verified VouchSky® reviews</li>
+              <li>20-sec WhatsApp &amp; QR collector link</li>
+              <li>Wall Grid &amp; 3D Slider embed widget</li>
+              <li>Free Google Review Link &amp; QR tool</li>
             </ul>
           </div>
-          <button type="button" class="btn-3d btn-ghost" style="width:100%;" onclick="openClaimModal('Starter Free ($0)')">Start Free Now ↗</button>
+          <button type="button" class="btn-secondary" style="width:100%;" onclick="openClaimModal('Starter Free ($0)')">Start Free ↗</button>
         </div>
 
-        <div class="card-3d pricing-card featured-tier">
+        <div class="glass-card price-card featured">
           <div>
-            <div class="tier-top">
-              <span class="mono-tag" style="margin:0;">EARLY-BIRD LIFETIME</span>
-              <span class="roi-pill">PAY ONCE</span>
-            </div>
-            <h3 style="margin-top:10px;">White-Label &amp; ROI Suite</h3>
-            <div class="price-val">$49 <span>one-time (₹1,999)</span></div>
-            <ul class="check-list">
-              <li>Unlimited verified reviews &amp; client workspaces</li>
-              <li>Remove VouchSky® branding badge completely</li>
-              <li>Before &amp; After ROI Case-Study Cards</li>
-              <li>Single-use anti-fake invite token generator</li>
-              <li>Priority 24-hr Done-For-You setup by SequenceSky®</li>
+            <span class="status-badge indigo">MOST POPULAR</span>
+            <h3 style="margin-top:10px;">Growth Powerhouse</h3>
+            <div class="price-val">$49<span> one-time (~₹1,999)</span></div>
+            <ul class="clean-list">
+              <li>Unlimited verified reviews &amp; white-label widgets</li>
+              <li>Reputation Firewall + AI Reply Drafter</li>
+              <li>AI Proof-Closer Chatbot integration</li>
+              <li>UGC Ad Script &amp; Hook Studio</li>
             </ul>
           </div>
-          <button type="button" class="btn-3d" style="width:100%;" onclick="openClaimModal('Early-Bird Lifetime Pro ($49)')">Lock In Lifetime Pro ↗</button>
+          <button type="button" class="btn-primary" style="width:100%;" onclick="openClaimModal('Growth Powerhouse ($49)')">Lock In Growth ↗</button>
         </div>
+
+        <div class="glass-card price-card">
+          <div>
+            <span class="mono-tag">AGENCY &amp; MULTI-BRANCH</span>
+            <h3>Agency OS</h3>
+            <div class="price-val">$99<span> one-time (~₹4,499)</span></div>
+            <ul class="clean-list">
+              <li>Up to 15 client workspaces under 1 roof</li>
+              <li>All 3 One-Click AI Agents included</li>
+              <li>White-label custom client trust profiles</li>
+              <li>Priority 24-hr Done-For-You install</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-secondary" style="width:100%;" onclick="openClaimModal('Agency OS ($99)')">Get Agency OS ↗</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brief Company & Tool Mission -->
+    <section class="section" id="company">
+      <div class="glass-card panel-pad about-card">
+        <span class="mono-tag">ABOUT SEQUENCESKY OS</span>
+        <h2>Built to replace five fragmented subscriptions with one intelligent growth engine.</h2>
+        <p class="section-desc">
+          Created by <strong>SequenceSky®</strong>, this platform exists because clinics, agencies, salons, and modern founders lose high-intent buyers every day between discovery and booking. We unify verified social proof, reputation intelligence, AI sales chat, ad scripts, and automation so every customer win automatically fuels your next sale.
+        </p>
       </div>
     </section>
   </main>
 
-  <!-- Aligned 3D Footer -->
   <footer>
-    <div class="footer-row">
+    <div class="footer-inner">
       <div>
-        <a href="#top" class="brand"><span class="brand-dot"></span>VouchSky®</a>
-        <p class="footer-sub">
-
-                  <p class="footer-sub" style="margin-top:6px;">
-          Free Tools: <a href="google-review-link.html">Google Review Link &amp; QR Generator ↗</a> • <a href="collect.html?biz=SequenceSky+Studio">20-Sec Review Collector ↗</a>
-                  </p>
-        
-          Verified Client Proof &amp; Case-Study Engine • A <a href="https://sequencesky.com" target="_blank" rel="noopener">SequenceSky®</a> Product
+        <a href="#overview" class="brand"><span class="brand-orb"></span>SequenceSky OS</a>
+        <p class="muted-sm" style="margin-top:6px;">
+          Get Found. Prove It. Close Automatically. • <a href="collect.html?biz=SequenceSky+OS">Review Collector</a> • <a href="google-review-link.html">Google QR Tool</a>
         </p>
       </div>
-
-      <div class="socials" aria-label="Social Links">
-        <a href="https://wa.me" target="_blank" rel="noopener" aria-label="WhatsApp" class="btn-icon-3d social-link">
-          <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.96 1.38-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.7-.17 1.38z"/></svg>
-        </a>
-        <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" class="btn-icon-3d social-link">
-          <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
-        </a>
-        <a href="https://x.com" target="_blank" rel="noopener" aria-label="X" class="btn-icon-3d social-link">
-          <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-        </a>
-        <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn" class="btn-icon-3d social-link">
-          <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-        </a>
-      </div>
-
-      <span class="footer-copy">© 2026 VouchSky® • SequenceSky®</span>
+      <span class="muted-sm">© 2026 SequenceSky® • VouchSky® Ecosystem</span>
     </div>
   </footer>
 
-  <!-- Claim / Activation Modal -->
+  <!-- Claim Modal -->
   <div class="modal-backdrop" id="claimModal">
-    <div class="card-3d modal-card">
-      <button type="button" class="btn-icon-3d modal-close" onclick="closeClaimModal()">✕</button>
-      <div id="modalFormBody">
-        <span class="mono-tag" id="modalPlanTag">STARTER FREE ($0)</span>
-        <h3 style="font-size:1.35rem;margin-bottom:8px;">Activate Your VouchSky® Link</h3>
-        <p style="font-size:0.84rem;color:var(--muted);margin-bottom:18px;">
-          Reserve your verified collection URL (<span class="inline-mono">/r/your-brand</span>) and launch your widget.
-        </p>
-        <form onsubmit="submitClaimForm(event)">
-          <label class="field-label">Business / Clinic / Brand Name</label>
-          <input required class="studio-input" type="text" placeholder="e.g. Apex Dental Studio" />
-          <label class="field-label">Email or WhatsApp Number</label>
-          <input required class="studio-input" type="text" placeholder="you@domain.com or +91..." />
-          <label class="field-label">Website URL (Optional)</label>
-          <input class="studio-input" type="text" placeholder="https://yourwebsite.com" />
-          <button type="submit" class="btn-3d" style="width:100%;margin-top:4px;">Reserve My Link Now ↗</button>
+    <div class="glass-card modal-box">
+      <button type="button" class="btn-icon modal-close" onclick="closeClaimModal()">✕</button>
+      <div id="modalForm">
+        <span class="status-badge indigo" id="modalPlan">STARTER FREE ($0)</span>
+        <h3 style="margin:10px 0 6px;">Create Your SequenceSky OS Workspace</h3>
+        <p class="muted-sm" style="margin-bottom:16px;">Enter your business name to reserve your unified link and preview all modules instantly.</p>
+        <form onsubmit="submitClaim(event)">
+          <label class="field-label">Business Name</label>
+          <input required class="os-input" type="text" placeholder="e.g. Apex Skin & Dental" />
+          <label class="field-label">Email or WhatsApp</label>
+          <input required class="os-input" type="text" placeholder="you@domain.com or +91..." />
+          <button type="submit" class="btn-primary" style="width:100%;">Reserve Workspace ↗</button>
         </form>
       </div>
-      <div id="modalSuccessBody" style="display:none;text-align:center;padding:18px 0;">
-        <span class="mono-tag">✓ LINK RESERVED</span>
-        <h3 style="font-size:1.35rem;margin-bottom:10px;">Welcome to VouchSky®</h3>
-        <p style="font-size:0.86rem;color:var(--muted);margin-bottom:20px;">
-          Your profile request is confirmed. Copy your customer link and embed snippet in the Live Studio right now.
-        </p>
-        <button type="button" class="btn-3d" onclick="closeClaimModal()">Back to Studio</button>
+      <div id="modalDone" style="display:none;text-align:center;padding:12px 0;">
+        <span class="status-badge emerald">✓ WORKSPACE READY</span>
+        <h3 style="margin:12px 0 8px;">Welcome to SequenceSky OS</h3>
+        <p class="muted-sm" style="margin-bottom:18px;">Your links in the VouchSky® Trust Engine are now updated with your business name.</p>
+        <button type="button" class="btn-primary" onclick="closeClaimModal()">Explore My Tools</button>
       </div>
     </div>
   </div>
 
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>
+
+      
