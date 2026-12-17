@@ -5,7 +5,9 @@
   })();
 
   if (!currentScript) return;
-
+  const SUPABASE_URL = 'https://caudkmdabkisfonlxqdc.supabase.co/rest/v1/';
+  const SUPABASE_KEY = 'sb_publishable_pmmRB8bO-Pwu3pBRXRD6dg_Rcjqt2d5';
+  
   const slug = (currentScript.getAttribute('data-slug') || 'vouchsky-demo').trim();
   const theme = (currentScript.getAttribute('data-theme') || 'obsidian').toLowerCase();
   const layout = (currentScript.getAttribute('data-layout') || 'grid').toLowerCase();
@@ -77,6 +79,32 @@
       quote: 'Everything delivered ahead of schedule with immediate ROI. Recommend them without hesitation.'
     }
   ];
+  fetch(`${SUPABASE_URL}/rest/v1/reviews?slug=eq.${encodeURIComponent(slug)}&approved=eq.true&order=created_at.desc&limit=12`, {
+    headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` }
+  })
+    .then((r) => (r.ok ? r.json() : []))
+    .then((rows) => {
+      if (Array.isArray(rows) && rows.length > 0) {
+        const liveReviews = rows.map((row) => ({
+          author: row.author,
+          role: 'Verified Client',
+          metric: row.metric || `${row.rating}.0 ★ Verified`,
+          quote: row.quote
+        }));
+        const cards = shadow.querySelectorAll('.vs-card');
+        liveReviews.forEach((rev, i) => {
+          if (cards[i]) {
+            const q = cards[i].querySelector('.vs-quote');
+            const a = cards[i].querySelector('.vs-author');
+            const m = cards[i].querySelector('.vs-metric');
+            if (q) q.textContent = `“${rev.quote}”`;
+            if (a) a.textContent = rev.author;
+            if (m) m.textContent = rev.metric;
+          }
+        });
+      }
+    })
+    .catch(() => {});
 
   const host = document.createElement('div');
   host.className = 'vouchsky-widget-host';
