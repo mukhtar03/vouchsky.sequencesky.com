@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reputation Radar — AI Google Review Reply Generator & Monitor | SequenceSky OS</title>
+  <meta name="description" content="Monitor Google & web reviews in one dashboard, detect negative sentiment instantly, and draft SEO-friendly AI replies automatically with SequenceSky OS Reputation Radar." />
+  <link rel="canonical" href="https://vouchsky.sequencesky.com/reputation.html" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Reputation Radar — AI Google Review Reply Generator | SequenceSky OS" />
+  <meta property="og:description" content="Detect negative reviews before they hurt bookings and draft empathetic, SEO-optimized AI replies in one click." />
+  <meta property="og:url" content="https://vouchsky.sequencesky.com/reputation.html" />
+  <meta property="og:site_name" content="SequenceSky OS" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Reputation Radar by SequenceSky OS",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://vouchsky.sequencesky.com/reputation.html",
+    "description": "Online review reputation management dashboard and AI Google review reply generator for clinics, salons, agencies, and local businesses."
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=7" />
+</head>
+<body>
+  <canvas id="os-stage" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand"><span class="brand-orb"></span>SequenceSky OS</a>
+        <span class="os-pill">MODULE 02</span>
+      </div>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-item">Overview</a>
+        <a href="reputation.html" class="nav-item active">Reputation</a>
+        <a href="collect.html" class="nav-item">Collector</a>
+        <a href="google-review-link.html" class="nav-item">Google QR</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggle" class="btn-icon" aria-label="Toggle day and night mode">☀</button>
+        <a href="index.html#pricing" class="btn-primary btn-sm">Start Free ↗</a>
+        <button id="menuToggle" class="btn-icon menu-toggle" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobileDrawer" class="mobile-drawer" aria-label="Mobile menu">
+    <a href="index.html">01 / SequenceSky OS Home</a>
+    <a href="reputation.html">02 / Reputation Radar</a>
+    <a href="collect.html">03 / 20-Sec Review Form ↗</a>
+    <a href="google-review-link.html">04 / Free Google QR Tool ↗</a>
+    <a href="index.html#pricing">Pricing</a>
+  </div>
+
+  <main>
+    <section class="hero" style="padding-bottom: 24px;">
+      <div class="hero-badge"><span class="pulse-dot"></span> MODULE 02 • REPUTATION INTELLIGENCE</div>
+      <h1 class="hero-title" style="font-size: clamp(2.1rem, 5.5vw, 4.2rem);">
+        Omni-Channel <span class="gradient-text">Reputation Radar</span>
+      </h1>
+      <p class="hero-sub">
+        Monitor Google and web reviews in one place, catch friction before it hurts bookings, and draft empathetic, SEO-ready owner replies in one click.
+      </p>
+    </section>
+
+    <section class="section" style="padding-top: 12px;">
+      <div class="two-grid">
+        <!-- Left: AI Review Reply Generator -->
+        <div class="glass-card panel-pad">
+          <span class="status-badge cyan">FREE INTERACTIVE TOOL</span>
+          <h2 style="font-size: 1.35rem; margin: 12px 0 6px;">AI Google Review Reply Drafter</h2>
+          <p class="muted-sm">Paste any customer review (positive or negative) to analyze sentiment and generate a ready-to-post owner reply.</p>
+
+          <label class="field-label" for="repInput">Customer Review Text</label>
+          <textarea id="repInput" class="os-textarea" rows="4" placeholder="e.g. Great treatment and friendly staff, though the waiting time was 20 minutes longer than expected."></textarea>
+
+          <label class="field-label" for="repBiz">Your Business Name (Optional)</label>
+          <input id="repBiz" class="os-input" type="text" placeholder="e.g. Apex Skin & Dental" />
+
+          <button type="button" class="btn-primary" style="width:100%;" onclick="generateSeoReply()">Analyze Sentiment & Draft Reply ✦</button>
+
+          <div id="repSentiment" class="sentiment-box" style="margin-top:14px;">Sentiment: Ready — paste a review above to analyze.</div>
+          <div id="repReplyOut" class="reply-output">Your SEO-friendly owner reply will appear here.</div>
+          <button type="button" id="copyRepBtn" class="btn-secondary btn-sm" style="margin-top:10px; width:100%;" onclick="copyRepReply()">Copy Reply Text</button>
+        </div>
+
+        <!-- Right: How It Connects to Your OS -->
+        <div class="glass-card panel-pad">
+          <span class="status-badge emerald">ECOSYSTEM WORKFLOW</span>
+          <h2 style="font-size: 1.35rem; margin: 12px 0 6px;">Why Clinics & Agencies Use Reputation Radar</h2>
+          <div class="metric-row">
+            <div class="mini-stat"><span>Response Time</span><strong>&lt; 2 min</strong></div>
+            <div class="mini-stat"><span>Channels</span><strong>Google + Web</strong></div>
+            <div class="mini-stat"><span>AI Tone</span><strong>Empathetic</strong></div>
+          </div>
+          <ul class="clean-list">
+            <li>Catches negative feedback early so your team responds calmly and professionally.</li>
+            <li>Naturally weaves your business name and service keywords into replies for local SEO.</li>
+            <li>Pairs directly with VouchSky® 20-Sec Review Collector to balance out ratings with fresh 5-star proof.</li>
+          </ul>
+
+          <div class="next-ref">
+            <div>
+              <span class="mono-tag" style="margin-bottom:2px;">NEED MORE 5-STAR REVIEWS?</span>
+              <strong>Google Review Link &amp; QR Generator</strong>
+            </div>
+            <a href="google-review-link.html" class="btn-secondary btn-sm">Open Free Tool →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <a href="index.html" class="brand"><span class="brand-orb"></span>SequenceSky OS</a>
+        <p class="muted-sm" style="margin-top:6px;">
+          Get Found. Prove It. Close Automatically. • <a href="collect.html">Review Collector</a> • <a href="google-review-link.html">Google QR Tool</a>
+        </p>
+      </div>
+      <div class="socials" aria-label="Social Links">
+        <a href="https://wa.me" target="_blank" rel="noopener" aria-label="WhatsApp" class="btn-icon social-link">
+          <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.96 1.38-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.7-.17 1.38z"/></svg>
+        </a>
+        <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" class="btn-icon social-link">
+          <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+        </a>
+        <a href="https://x.com" target="_blank" rel="noopener" aria-label="X" class="btn-icon social-link">
+          <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn" class="btn-icon social-link">
+          <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        </a>
+      </div>
+      <span class="muted-sm">© 2026 SequenceSky® • VouchSky® Ecosystem</span>
+    </div>
+  </footer>
+
+  <script src="script.js?v=7"></script>
+  <script>
+    function generateSeoReply() {
+      const txt = (document.getElementById('repInput').value || '').toLowerCase();
+      const biz = (document.getElementById('repBiz').value || 'our team').trim();
+      const isNeg = /wait|slow|bad|late|rude|delay|expensive|worst|issue|problem/.test(txt);
+      document.getElementById('repSentiment').textContent = isNeg
+        ? 'Sentiment: Friction Detected — Empathetic SEO Reply Ready'
+        : 'Sentiment: Positive — Appreciation & Trust Reply Ready';
+      document.getElementById('repReplyOut').textContent = isNeg
+        ? `“Thank you for sharing honest feedback about ${biz}. We apologize for any delay or inconvenience you experienced. Our team is actively refining our scheduling and service flow so your next visit is seamless. Please reach out directly so we can make this right.”`
+        : `“Thank you so much for your kind review of ${biz}! We are thrilled you had a great experience and truly appreciate your trust. We look forward to welcoming you back soon!”`;
+    }
+    function copyRepReply() {
+      const text = document.getElementById('repReplyOut').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const b = document.getElementById('copyRepBtn');
+        b.textContent = 'Copied ✓';
+        setTimeout(() => { b.textContent = 'Copy Reply Text'; }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
