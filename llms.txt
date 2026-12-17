@@ -1,0 +1,16 @@
+# SequenceSky OS — Powered by VouchSky®
+
+> SequenceSky OS (powered by VouchSky®) is an all-in-one growth and trust platform by SequenceSky® that unifies verified client review collection, reputation management, AI proof-closer chatbots, UGC ad script generation, and 1-click automation for clinics, agencies, and SMBs.
+
+## Core Platform
+- [SequenceSky OS Hub](https://vouchsky.sequencesky.com/): Overview of all 6 interconnected modules, live widget studio, pricing ($0 Starter, $49 Growth one-time, $99 Agency OS one-time), and workspace activation.
+
+## Live Tools
+- [VouchSky® 20-Sec Review Collector](https://vouchsky.sequencesky.com/collect.html): Mobile-first verified review collection form with single-use token tracking and WhatsApp sharing.
+- [Free Google Review Link & QR Code Generator](https://vouchsky.sequencesky.com/google-review-link.html): Free no-login tool that generates direct Google review links, printable desk QR codes, and WhatsApp invite messages.
+
+## Planned Modules
+- Omni-Channel Reputation Radar: Centralizes multi-platform reviews with AI sentiment analysis and SEO-friendly owner reply drafting.
+- AI Proof-Closer Chatbot: Embeddable Shadow DOM website chat widget that answers buyer questions using verified client reviews.
+- UGC Ad Script & Reel Studio: Turns verified client reviews and offers into Instagram Reel hooks and ad scripts.
+- 1-Click AI Agents: Pre-built automation workers for missed-lead follow-up, review requests, and negative-rating alerts.
