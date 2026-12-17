@@ -275,6 +275,28 @@
           <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#10B981;">HASH #${activeToken}</span>
         </div>
       `;
+            const slug = activeBiz.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'demo';
+      fetch(`${SUPABASE_URL}/rest/v1/reviews`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_KEY,
+          'Authorization': `Bearer ${SUPABASE_KEY}`,
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify({
+          slug: slug,
+          business_name: activeBiz,
+          author: name,
+          email: email,
+          rating: selectedRating,
+          metric: metric,
+          quote: quote,
+          token: activeToken,
+          approved: true
+        })
+      }).catch(() => {});
+
 
       document.getElementById('collectFormView').style.display = 'none';
       document.getElementById('collectSuccessView').style.display = 'block';
