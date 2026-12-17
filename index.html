@@ -508,9 +508,10 @@
         <p class="muted-sm" style="margin-bottom:16px;">Enter your business name to reserve your unified link and preview all modules instantly.</p>
         <form onsubmit="submitClaim(event)">
           <label class="field-label">Business Name</label>
-          <input required class="os-input" type="text" placeholder="e.g. Apex Skin & Dental" />
-          <label class="field-label">Email or WhatsApp</label>
-          <input required class="os-input" type="text" placeholder="you@domain.com or +91..." />
+          <input id="claimBizName" required class="os-input" type="text" placeholder="e.g. Apex Skin & Dental" />
+         <label class="field-label">Email or WhatsApp</label>
+          <input id="claimContact" required class="os-input" type="text" placeholder="you@domain.com or +91..." />
+          
           <button type="submit" class="btn-primary" style="width:100%;">Reserve Workspace ↗</button>
         </form>
       </div>
