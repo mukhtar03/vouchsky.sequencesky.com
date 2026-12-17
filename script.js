@@ -179,8 +179,8 @@ function submitClaim(e) {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-            'apikey': 'https://caudkmdabkisfonlxqdc.supabase.co',
-      'Authorization': 'Bearer sb_publishable_pmmRB8bO-Pwu3pBRXRd6dg_Rcjqt2d5',
+            'apikey': 'sb_publishable_pmmRB8bO-Pwu3pBRXRD6dg_Rcjqt2d5',
+      'Authorization': 'Bearersb_publishable_pmmRB8bO-Pwu3pBRXRD6dg_Rcjqt2d5',
       
       'Prefer': 'return=minimal'
     },
