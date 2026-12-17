@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UGC Ad Script & Reel Hook Generator — Turn Reviews into Ads | SequenceSky OS</title>
+  <meta name="description" content="Turn any product, offer, or top VouchSky® client review into scroll-stopping Instagram Reel hooks, Meta UGC ad scripts, and ready-to-shoot concepts in one click." />
+  <link rel="canonical" href="https://vouchsky.sequencesky.com/ugc.html" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="UGC Ad Script & Reel Hook Generator | SequenceSky OS" />
+  <meta property="og:description" content="Generate high-converting Instagram Reel hooks and UGC ad scripts directly from your verified customer reviews." />
+  <meta property="og:url" content="https://vouchsky.sequencesky.com/ugc.html" />
+  <meta property="og:site_name" content="SequenceSky OS" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "UGC Ad Script & Reel Studio by SequenceSky OS",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://vouchsky.sequencesky.com/ugc.html",
+    "description": "Free interactive UGC ad script and Instagram Reel hook generator powered by verified customer reviews and proven ad frameworks."
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=7" />
+</head>
+<body>
+  <canvas id="os-stage" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand"><span class="brand-orb"></span>SequenceSky OS</a>
+        <span class="os-pill">MODULE 04</span>
+      </div>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-item">Overview</a>
+        <a href="reputation.html" class="nav-item">Reputation</a>
+        <a href="chatbot.html" class="nav-item">AI Chatbot</a>
+        <a href="ugc.html" class="nav-item active">UGC Studio</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggle" class="btn-icon" aria-label="Toggle day and night mode">☀</button>
+        <a href="index.html#pricing" class="btn-primary btn-sm">Start Free ↗</a>
+        <button id="menuToggle" class="btn-icon menu-toggle" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobileDrawer" class="mobile-drawer" aria-label="Mobile menu">
+    <a href="index.html">01 / SequenceSky OS Home</a>
+    <a href="reputation.html">02 / Reputation Radar</a>
+    <a href="chatbot.html">03 / AI Proof-Closer Bot</a>
+    <a href="ugc.html">04 / UGC Ad &amp; Reel Studio</a>
+    <a href="collect.html">05 / 20-Sec Review Form ↗</a>
+    <a href="google-review-link.html">06 / Free Google QR Tool ↗</a>
+    <a href="index.html#pricing">Pricing</a>
+  </div>
+
+  <main>
+    <section class="hero" style="padding-bottom: 24px;">
+      <div class="hero-badge"><span class="pulse-dot"></span> MODULE 04 • GROWTH &amp; AD CREATIVE</div>
+      <h1 class="hero-title" style="font-size: clamp(2.1rem, 5.5vw, 4.2rem);">
+        UGC Ad Script &amp; <span class="gradient-text">Reel Studio</span>
+      </h1>
+      <p class="hero-sub">
+        Turn any product, offer, or top VouchSky® review into scroll-stopping Instagram Reel hooks, Meta UGC scripts, and story-ready ad concepts in one click.
+      </p>
+    </section>
+
+    <section class="section" style="padding-top: 12px;">
+      <div class="two-grid">
+        <!-- Left: Input Generator -->
+        <div class="glass-card panel-pad">
+          <span class="status-badge indigo">FREE INTERACTIVE TOOL</span>
+          <h2 style="font-size: 1.35rem; margin: 12px 0 6px;">Generate 3 High-Converting Hooks</h2>
+          <p class="muted-sm">Enter what you are promoting and your best verified client outcome to build ready-to-shoot scripts.</p>
+
+          <label class="field-label" for="ugcProduct">What Are You Promoting?</label>
+          <input id="ugcProduct" class="os-input" type="text" value="Laser Skin Glow Consultation" placeholder="e.g. Dental Implants, Hair Spa, Coaching" />
+
+          <label class="field-label" for="ugcResult">Best Verified Client Outcome</label>
+          <input id="ugcResult" class="os-input" type="text" value="Visible glow in 4 weeks with zero downtime" placeholder="e.g. Pain-free smile in 2 visits" />
+
+          <button type="button" class="btn-primary" style="width:100%;" onclick="generateUgcHooks()">Generate 3 High-Converting Hooks ✦</button>
+        </div>
+
+        <!-- Right: Script Output -->
+        <div class="glass-card panel-pad">
+          <span class="status-badge cyan">READY-TO-SHOOT UGC AD SCRIPTS</span>
+          <div id="ugcOutput" class="stack-list" style="margin-top: 14px;">
+            <div class="hook-card"><strong>Hook 1 (Problem):</strong> “Stop wasting budget on slow alternatives—here's how Laser Skin Glow Consultation delivered Visible glow in 4 weeks with zero downtime.”</div>
+            <div class="hook-card"><strong>Hook 2 (Social Proof):</strong> “We put Laser Skin Glow Consultation to the test. Watch this real client's 5-star VouchSky® reaction...”</div>
+            <div class="hook-card"><strong>Hook 3 (Direct CTA):</strong> “Want Visible glow in 4 weeks with zero downtime? Tap below to see verified proof and claim your slot today.”</div>
+          </div>
+
+          <div class="next-ref">
+            <div>
+              <span class="mono-tag" style="margin-bottom:2px;">AUTOMATE FOLLOW-UPS</span>
+              <strong>1-Click AI Agents</strong>
+            </div>
+            <a href="agents.html" class="btn-secondary btn-sm">Next Module →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <a href="index.html" class="brand"><span class="brand-orb"></span>SequenceSky OS</a>
+        <p class="muted-sm" style="margin-top:6px;">
+          Get Found. Prove It. Close Automatically. • <a href="collect.html">Review Collector</a> • <a href="google-review-link.html">Google QR Tool</a>
+        </p>
+      </div>
+      <div class="socials" aria-label="Social Links">
+        <a href="https://wa.me" target="_blank" rel="noopener" aria-label="WhatsApp" class="btn-icon social-link">
+          <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.96 1.38-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.7-.17 1.38z"/></svg>
+        </a>
+        <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" class="btn-icon social-link">
+          <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+        </a>
+        <a href="https://x.com" target="_blank" rel="noopener" aria-label="X" class="btn-icon social-link">
+          <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn" class="btn-icon social-link">
+          <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        </a>
+      </div>
+      <span class="muted-sm">© 2026 SequenceSky® • VouchSky® Ecosystem</span>
+    </div>
+  </footer>
+
+  <script src="script.js?v=7"></script>
+</body>
+</html>
