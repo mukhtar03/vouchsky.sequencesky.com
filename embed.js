@@ -5,7 +5,8 @@
   })();
 
   if (!currentScript) return;
-  const SUPABASE_URL = 'https://caudkmdabkisfonlxqdc.supabase.co/rest/v1/';
+    const SUPABASE_URL = 'https://caudkmdabkisfonlxqdc.supabase.co';
+  
   const SUPABASE_KEY = 'sb_publishable_pmmRB8bO-Pwu3pBRXRD6dg_Rcjqt2d5';
   
   const slug = (currentScript.getAttribute('data-slug') || 'vouchsky-demo').trim();
