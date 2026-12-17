@@ -164,11 +164,44 @@ function openClaimModal(plan) {
 function closeClaimModal() { document.getElementById('claimModal').classList.remove('open'); }
 function submitClaim(e) {
   e.preventDefault();
-  const biz = e.target.querySelector('input').value.trim();
-  if (biz) { document.getElementById('ctrlBusiness').value = biz; renderStudio(); }
+
+  const bizInput = document.getElementById('claimBizName');
+  const contactInput = document.getElementById('claimContact');
+  const planEl = document.getElementById('modalPlan');
+
+  const business_name = bizInput ? bizInput.value.trim() : '';
+  const contact = contactInput ? contactInput.value.trim() : '';
+  const plan = planEl ? planEl.textContent.trim() : 'STARTER FREE ($0)';
+
+  const isEmail = contact.includes('@');
+
+  fetch('https://caudkmdabkisfonlxqdc.supabase.co/rest/v1/leads', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'apikey': 'sb_publishable_pmmRB8bO-Pwu3pBRXRd6dg_Rcjqt2d5',
+      'Authorization': 'Bearer sb_publishable_pmmRB8bO-Pwu3pBRXRd6dg_Rcjqt2d5',
+      'Prefer': 'return=minimal'
+    },
+    body: JSON.stringify({
+      business_name: business_name,
+      email: isEmail ? contact : 'whatsapp-lead@sequencesky.com',
+      phone: isEmail ? null : contact,
+      source: 'claim-modal (' + plan + ')'
+    })
+  }).then(async res => {
+    if (!res.ok) {
+      const err = await res.text();
+      alert('Lead save error (' + res.status + '): ' + err);
+    }
+  }).catch(err => {
+    alert('Network error: ' + err.message);
+  });
+
   document.getElementById('modalForm').style.display = 'none';
   document.getElementById('modalDone').style.display = 'block';
 }
+
 
 /* FIX #1: HIGH-END 3D CONNECTED ECOSYSTEM SPHERE (Reviews -> AI Chat -> Automation) */
 (function initEcosystem3D() {
