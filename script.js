@@ -1,14 +1,18 @@
-/* Theme & Mobile Drawer */
+/* Theme & 3D Mobile Drawer */
 const themeToggle = document.getElementById('themeToggle');
-themeToggle.addEventListener('click', () => {
-  document.body.classList.toggle('day-mode');
-  themeToggle.textContent = document.body.classList.contains('day-mode') ? '☾' : '☀';
-  renderStudio();
-});
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('day-mode');
+    themeToggle.textContent = document.body.classList.contains('day-mode') ? '☾' : '☀';
+    renderStudio();
+  });
+}
 const menuToggle = document.getElementById('menuToggle');
 const mobileDrawer = document.getElementById('mobileDrawer');
-menuToggle.addEventListener('click', () => mobileDrawer.classList.toggle('open'));
-function closeDrawer() { mobileDrawer.classList.remove('open'); }
+if (menuToggle && mobileDrawer) {
+  menuToggle.addEventListener('click', () => mobileDrawer.classList.toggle('open'));
+}
+function closeDrawer() { if (mobileDrawer) mobileDrawer.classList.remove('open'); }
 function scrollToId(id) {
   const el = document.getElementById(id);
   if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -21,7 +25,7 @@ function switchModule(name) {
   document.querySelectorAll('.module-panel').forEach(p => p.classList.toggle('active', p.id === `mod-${name}`));
 }
 
-/* Live VouchSky® Studio */
+/* Live VouchSky® Studio — Zero Clipping on Mobile & Instant Feedback */
 let sTheme = 'carbon', sLayout = 'grid';
 const sampleReviews = [
   { author: 'Dr. Priya Nair', metric: '+3.1x Bookings', quote: 'Patients scan the QR and leave verified proof in 20 seconds.' },
@@ -29,45 +33,60 @@ const sampleReviews = [
 ];
 function setStudioTheme(t) {
   sTheme = t;
-  ['carbon', 'pearl', 'indigo'].forEach(k => document.getElementById(`th-${k}`).classList.toggle('active', k === t));
+  ['carbon', 'pearl', 'indigo'].forEach(k => {
+    const el = document.getElementById(`th-${k}`);
+    if (el) el.classList.toggle('active', k === t);
+  });
   renderStudio();
 }
 function setStudioLayout(l) {
   sLayout = l;
-  ['grid', 'carousel', 'case'].forEach(k => document.getElementById(`ly-${k}`).classList.toggle('active', k === l));
+  ['grid', 'carousel', 'case'].forEach(k => {
+    const el = document.getElementById(`ly-${k}`);
+    if (el) el.classList.toggle('active', k === l);
+  });
   renderStudio();
 }
 function renderStudio() {
-  const biz = document.getElementById('ctrlBusiness').value.trim() || 'Your Business';
+  const bizInput = document.getElementById('ctrlBusiness');
+  const biz = bizInput ? (bizInput.value.trim() || 'Your Business') : 'Your Business';
   const slug = biz.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'demo';
   const baseDir = `${window.location.origin}${window.location.pathname.replace(/index\.html$/, '')}`;
   const collectUrl = `${baseDir}collect.html?biz=${encodeURIComponent(biz)}`;
 
-  document.getElementById('previewUrl').textContent = `vouchsky.sequencesky.com/v/${slug}`;
-  document.getElementById('collectLinkOut').textContent = collectUrl;
-  document.getElementById('openCollectBtn').href = collectUrl;
-  document.getElementById('embedSnippetOut').textContent =
-    `<script src="${baseDir}embed.js" data-slug="${slug}" data-theme="${sTheme === 'pearl' ? 'light' : 'obsidian'}" data-layout="${sLayout}" async><\/script>`;
+  const previewUrl = document.getElementById('previewUrl');
+  const collectOut = document.getElementById('collectLinkOut');
+  const openBtn = document.getElementById('openCollectBtn');
+  const embedOut = document.getElementById('embedSnippetOut');
+  if (previewUrl) previewUrl.textContent = `vouchsky.sequencesky.com/v/${slug}`;
+  if (collectOut) collectOut.textContent = collectUrl;
+  if (openBtn) openBtn.href = collectUrl;
+  if (embedOut) {
+    embedOut.textContent = `<script src="${baseDir}embed.js" data-slug="${slug}" data-theme="${sTheme === 'pearl' ? 'light' : 'obsidian'}" data-layout="${sLayout}" async><\/script>`;
+  }
 
   const box = document.getElementById('studioPreview');
-  const bg = sTheme === 'pearl' ? '#F8FAFC' : sTheme === 'indigo' ? '#12152E' : '#06070B';
-  const card = sTheme === 'pearl' ? '#FFFFFF' : sTheme === 'indigo' ? '#1B2044' : '#0D111A';
-  const fg = sTheme === 'pearl' ? '#0B1020' : '#F8FAFC';
+  if (!box) return;
+  const bg = sTheme === 'pearl' ? '#F8FAFC' : sTheme === 'indigo' ? '#0D1528' : '#040507';
+  const card = sTheme === 'pearl' ? '#FFFFFF' : sTheme === 'indigo' ? '#14203C' : '#0D111A';
+  const fg = sTheme === 'pearl' ? '#0A0D14' : '#F3F0EA';
   const bd = sTheme === 'pearl' ? 'rgba(15,23,42,0.12)' : 'rgba(255,255,255,0.1)';
 
   box.style.background = bg;
   box.style.color = fg;
   const list = sLayout === 'case' ? [sampleReviews[0]] : sampleReviews;
-  const wrapStyle = sLayout === 'carousel' ? 'display:flex;gap:12px;overflow-x:auto;' : 'display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;';
+  const wrapStyle = sLayout === 'carousel'
+    ? 'display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory;'
+    : 'display:grid;grid-template-columns:1fr;gap:10px;';
 
   box.innerHTML = `<div style="${wrapStyle}">` + list.map(r => `
-    <div style="min-width:210px;background:${card};border:1px solid ${bd};border-radius:14px;padding:14px;">
-      <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:11px;">
+    <div style="${sLayout === 'carousel' ? 'min-width:85%;scroll-snap-align:start;' : 'width:100%;'}background:${card};border:1px solid ${bd};border-radius:14px;padding:13px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;font-size:11px;">
         <span style="color:#F59E0B;">★★★★★</span>
-        <span style="color:#22D3EE;font-family:'JetBrains Mono',monospace;">${r.metric}</span>
+        <span style="color:#60A5FA;font-family:'JetBrains Mono',monospace;">${r.metric}</span>
       </div>
-      <p style="font-size:12.5px;line-height:1.5;">“${r.quote}”</p>
-      <div style="margin-top:10px;font-size:12px;font-weight:700;">${r.author} <span style="color:#10B981;">✓</span></div>
+      <p style="font-size:12.5px;line-height:1.5;word-break:break-word;">“${r.quote}”</p>
+      <div style="margin-top:8px;font-size:12px;font-weight:700;">${r.author} <span style="color:#10B981;">✓</span></div>
     </div>
   `).join('') + `</div>`;
 }
@@ -138,32 +157,82 @@ function submitClaim(e) {
   document.getElementById('modalDone').style.display = 'block';
 }
 
-/* 3D Interactive Indigo + Cyan Neural Stage */
-(function initStage() {
-  const c = document.getElementById('os-stage'), ctx = c.getContext('2d');
-  let w = 0, h = 0, t = 0;
-  const pts = Array.from({ length: 65 }, () => ({ x: Math.random(), y: Math.random(), z: Math.random(), vx: (Math.random() - 0.5) * 0.0005, vy: (Math.random() - 0.5) * 0.0005 }));
-  function resize() { w = c.width = window.innerWidth; h = c.height = window.innerHeight; }
+/* FIX #1: HIGH-END 3D CONNECTED ECOSYSTEM SPHERE (Reviews -> AI Chat -> Automation) */
+(function initEcosystem3D() {
+  const c = document.getElementById('os-stage');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  let w = 0, h = 0, dpr = 1, t = 0, mx = 0, my = 0;
+
+  const nodes = Array.from({ length: 42 }, (_, i) => {
+    const phi = Math.acos(1 - 2 * (i + 0.5) / 42);
+    const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+    return {
+      x: Math.sin(phi) * Math.cos(theta),
+      y: Math.cos(phi),
+      z: Math.sin(phi) * Math.sin(theta),
+      verified: i % 4 === 0
+    };
+  });
+
+  function resize() {
+    w = window.innerWidth; h = window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 1.6);
+    c.width = w * dpr; c.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
   window.addEventListener('resize', resize, { passive: true });
+  window.addEventListener('mousemove', (e) => { mx = (e.clientX / w - 0.5) * 0.6; my = (e.clientY / h - 0.5) * 0.6; }, { passive: true });
   resize();
+
   function draw() {
     if (!document.hidden) {
-      t += 0.006;
+      t += 0.0045;
+      const scrollRot = Math.min(1.5, window.scrollY / (h * 1.4));
+      const ry = t + mx + scrollRot;
+      const rx = 0.25 + my;
+      const cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx);
+      const R = Math.min(w, h) * (w < 640 ? 0.38 : 0.32);
+
       ctx.clearRect(0, 0, w, h);
-      const g = ctx.createRadialGradient(w * 0.5, h * 0.28, 10, w * 0.5, h * 0.28, Math.max(w, h) * 0.55);
-      g.addColorStop(0, 'rgba(99,102,241,0.16)');
-      g.addColorStop(0.5, 'rgba(34,211,238,0.06)');
-      g.addColorStop(1, 'transparent');
-      ctx.fillStyle = g;
+
+      const glow = ctx.createRadialGradient(w * 0.5, h * 0.38, 12, w * 0.5, h * 0.38, R * 1.7);
+      glow.addColorStop(0, 'rgba(59, 130, 246, 0.16)');
+      glow.addColorStop(0.55, 'rgba(16, 185, 129, 0.06)');
+      glow.addColorStop(1, 'transparent');
+      ctx.fillStyle = glow;
       ctx.fillRect(0, 0, w, h);
 
-      pts.forEach((p, i) => {
-        p.x = (p.x + p.vx + 1) % 1;
-        p.y = (p.y + p.vy + 1) % 1;
-        const px = p.x * w, py = p.y * h;
+      const proj = nodes.map(n => {
+        const x1 = n.x * cy - n.z * sy;
+        const z1 = n.z * cy + n.x * sy;
+        const y2 = n.y * cx - z1 * sx;
+        const z2 = z1 * cx + n.y * sx;
+        const d = 2.8 / (3.8 + z2);
+        return { px: w * 0.5 + x1 * R * d, py: h * 0.42 + y2 * R * d, z: z2, d, v: n.verified };
+      });
+
+      /* Connecting Ecosystem Network Lines */
+      ctx.lineWidth = 0.8;
+      for (let i = 0; i < proj.length; i++) {
+        for (let j = i + 1; j < proj.length; j++) {
+          const dx = proj[i].px - proj[j].px, dy = proj[i].py - proj[j].py;
+          const dist = dx * dx + dy * dy;
+          if (dist < (w < 640 ? 6500 : 12000)) {
+            ctx.beginPath();
+            ctx.moveTo(proj[i].px, proj[i].py);
+            ctx.lineTo(proj[j].px, proj[j].py);
+            ctx.strokeStyle = `rgba(96, 165, 250, ${0.14 * (1 - dist / (w < 640 ? 6500 : 12000))})`;
+            ctx.stroke();
+          }
+        }
+      }
+
+      /* Glowing Trust Nodes */
+      proj.forEach(p => {
         ctx.beginPath();
-        ctx.arc(px, py, 1.4 + p.z * 1.4, 0, 6.283);
-        ctx.fillStyle = i % 2 === 0 ? 'rgba(99,102,241,0.55)' : 'rgba(34,211,238,0.5)';
+        ctx.arc(p.px, p.py, (p.v ? 3.2 : 1.9) * p.d, 0, 6.283);
+        ctx.fillStyle = p.v ? `rgba(16, 185, 129, ${0.85 * p.d})` : `rgba(147, 197, 253, ${0.6 * p.d})`;
         ctx.fill();
       });
     }
