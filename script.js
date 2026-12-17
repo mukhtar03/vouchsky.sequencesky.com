@@ -148,7 +148,7 @@ function generateUgcHooks() {
 }
 
 /* 1-Click Agent Toggle */
-function toggleAgent(btn) {
+function toggleAgent(btn) { 
   const active = btn.classList.toggle('btn-primary');
   btn.classList.toggle('btn-secondary', !active);
   btn.textContent = active ? 'Agent Active ✓' : 'Activate Agent';
