@@ -31,6 +31,19 @@ const sampleReviews = [
   { author: 'Dr. Priya Nair', metric: '+3.1x Bookings', quote: 'Patients scan the QR and leave verified proof in 20 seconds.' },
   { author: 'Rohan Malhotra', metric: '5.0 ★ Verified', quote: 'Cleanest review wall we have embedded—loads instantaneously.' }
 ];
+
+function addLiveReview() {
+  const author = (document.getElementById('newAuthor')?.value || '').trim();
+  const metric = (document.getElementById('newMetric')?.value || '').trim() || '+3.0x ROI';
+  const quote = (document.getElementById('newQuote')?.value || '').trim();
+  if (!author || !quote) return;
+  sampleReviews.unshift({ author, metric, quote });
+  document.getElementById('newAuthor').value = '';
+  document.getElementById('newMetric').value = '';
+  document.getElementById('newQuote').value = '';
+  renderStudio();
+}
+
 function setStudioTheme(t) {
   sTheme = t;
   ['carbon', 'pearl', 'indigo'].forEach(k => {
