@@ -296,7 +296,15 @@
           token: activeToken,
           approved: true
         })
-      }).catch(() => {});
+      }).then(async res => {
+  if (!res.ok) {
+    const err = await res.text();
+    alert('Supabase error (' + res.status + '): ' + err);
+  }
+}).catch(err => {
+  alert('Network error: ' + err.message);
+});
+      
 
 
       document.getElementById('collectFormView').style.display = 'none';
